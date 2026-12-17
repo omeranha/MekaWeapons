@@ -47,6 +47,8 @@ import java.util.Locale;
 import java.util.function.IntFunction;
 
 public class MekaWeaponsUtils {
+    private static final long OUT_OF_ENERGY_DAMAGE = 20;
+
     public static long getBaseEnergyUsage(@NotNull ItemStack stack) {
         CachedLongValue energy = switch (stack.getItem()) {
             case ItemMekaBow ignored -> MekaWeapons.general.mekaBowEnergyUsage;
@@ -119,7 +121,7 @@ public class MekaWeaponsUtils {
 
         IModule<AdvancedAttackAmplificationUnit> attackAmplificationUnit = getEnabledModule(weaponStack, WeaponsModules.ATTACKAMPLIFICATION_UNIT);
         if (attackAmplificationUnit != null) {
-            energy *= attackAmplificationUnit.getCustomInstance().attackDamage().ordinal();
+            energy *= Math.max(1, attackAmplificationUnit.getCustomInstance().attackDamage().ordinal());
         }
         return energy;
     }
@@ -145,9 +147,12 @@ public class MekaWeaponsUtils {
 
     public static long getTotalDamage(@NotNull ItemStack weapon) {
         if (isEnergyInsufficient(weapon)) {
-            return 20;
+            return Math.min(OUT_OF_ENERGY_DAMAGE, getBaseDamage(weapon));
         }
+        return getFullDamage(weapon);
+    }
 
+    public static long getFullDamage(@NotNull ItemStack weapon) {
         long damage = getBaseDamage(weapon);
         IModule<AdvancedAttackAmplificationUnit> attackAmplificationUnit = getEnabledModule(weapon, WeaponsModules.ATTACKAMPLIFICATION_UNIT);
         if (attackAmplificationUnit != null) {
