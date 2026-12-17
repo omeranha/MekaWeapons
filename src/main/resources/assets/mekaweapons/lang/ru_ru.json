@@ -77,5 +77,6 @@
 	"module.mekaweapons.enchantment_unit": "Модуль зачарования",
 	"module.mekaweapons.enchantments": "Внедрённые зачарования",
 	"description.mekaweapons.enchantment_unit": "Вмещает до 4 зачарований, перенесённых из зачарованных книг с помощью инфузора зачарований, и применяет их к оружию.",
-	"message.mekaweapons.out_of_energy": "Недостаточно энергии"
+	"message.mekaweapons.out_of_energy": "Недостаточно энергии",
+	"item.mekaweapons.meka_rifle": "Meka-Винтовка"
 }

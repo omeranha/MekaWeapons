@@ -77,5 +77,6 @@
 	"module.mekaweapons.enchantment_unit": "エンチャントユニット",
 	"module.mekaweapons.enchantments": "注入されたエンチャント",
 	"description.mekaweapons.enchantment_unit": "エンチャント注入器を使って本から注入したエンチャントを最大4つまで保持し、武器に適用します。",
-	"message.mekaweapons.out_of_energy": "エネルギーが不足しています"
+	"message.mekaweapons.out_of_energy": "エネルギーが不足しています",
+	"item.mekaweapons.meka_rifle": "Meka-Rifle"
 }

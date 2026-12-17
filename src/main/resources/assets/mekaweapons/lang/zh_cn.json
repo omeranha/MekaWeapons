@@ -77,5 +77,6 @@
 	"module.mekaweapons.enchantment_unit": "附魔模块",
 	"module.mekaweapons.enchantments": "已注入的附魔",
 	"description.mekaweapons.enchantment_unit": "最多可容纳4个通过附魔注入器从附魔书注入的附魔,并将其应用于武器。",
-	"message.mekaweapons.out_of_energy": "能量不足"
+	"message.mekaweapons.out_of_energy": "能量不足",
+	"item.mekaweapons.meka_rifle": "Meka步枪"
 }

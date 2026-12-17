@@ -46,6 +46,7 @@ public class WeaponsItems {
 
     public static final ItemRegistryObject<ItemMagnetizer> MAGNETIZER = ITEMS.registerUnburnable("magnetizer", ItemMagnetizer::new);
     public static final ItemRegistryObject<ItemEnchantmentInfuser> ENCHANTMENT_INFUSER = ITEMS.registerUnburnable("enchantment_infuser", ItemEnchantmentInfuser::new);
+    public static final ItemRegistryObject<Item> MEKA_RIFLE = ITEMS.registerUnburnable("meka_rifle", properties -> new Item(properties.rarity(Rarity.EPIC).stacksTo(1)));
     public static final ItemRegistryObject<Item> KATANA_BLADE = ITEMS.register("katana_blade");
     public static final ItemRegistryObject<Item> BOW_RISER = ITEMS.register("bow_riser");
     public static final ItemRegistryObject<Item> BOW_LIMB = ITEMS.register("bow_limb");

@@ -188,7 +188,7 @@ public class MekaWeapons {
                     return colorUnit != null ? colorUnit.getCustomInstance().color().argb() : Color.WHITE.argb();
                 }
                 return 0xFFFFFFFF;
-            }, WeaponsItems.MEKA_TANA.get(), WeaponsItems.MEKA_BOW.get(), WeaponsItems.MEKA_GUN.get(), WeaponsItems.MAGNETIZER.get());
+            }, WeaponsItems.MEKA_TANA.get(), WeaponsItems.MEKA_BOW.get(), WeaponsItems.MEKA_GUN.get(), WeaponsItems.MEKA_RIFLE.get(), WeaponsItems.MAGNETIZER.get());
         }
 
         @SubscribeEvent
