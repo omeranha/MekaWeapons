@@ -87,7 +87,7 @@ public class ItemMagnetizer extends Item implements IFrequencyItem, IGuiItem, IC
             return;
         }
 
-        long totalWanted = 0;
+        double totalWanted = 0;
         for (ChargeTarget target : targets) {
             totalWanted += target.wanted();
         }
@@ -103,7 +103,7 @@ public class ItemMagnetizer extends Item implements IFrequencyItem, IGuiItem, IC
             if (i == targets.size() - 1) {
                 allocation = remainingBudget;
             } else {
-                allocation = Math.min(target.wanted(), available * target.wanted() / totalWanted);
+                allocation = Math.min(target.wanted(), (long) (available * (target.wanted() / totalWanted)));
             }
             long unused = charge(frequencyContainer, target.handler(), allocation);
             remainingBudget = remainingBudget - allocation + unused;
