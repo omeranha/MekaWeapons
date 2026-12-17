@@ -34,7 +34,6 @@ public class WeaponsModules {
                     installed -> ModuleEnumConfig.streamCodec(DrawSpeedUnit.DrawSpeed.STREAM_CODEC, DrawSpeedUnit.DrawSpeed.class, DrawSpeedUnit.boundFor(installed))
             ));
     public static final ModuleRegistryObject<?> GRAVITYDAMPENER_UNIT = MODULES.registerMarker("gravitydampener_unit", () -> WeaponsItems.MODULE_GRAVITYDAMPENER);
-    //public static final ModuleRegistryObject<?> ARROWVELOCITY_UNIT = MODULES.registerMarker("arrowvelocity_unit", () -> MekaWeapons.MODULE_ARROWVELOCITY.asItem(), builder -> builder.maxStackSize(8));
 
     public static final ModuleRegistryObject<?> SWEEPING_UNIT = MODULES.registerMarker("sweeping_unit", () -> WeaponsItems.MODULE_SWEEPING);
 
