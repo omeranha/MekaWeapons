@@ -31,6 +31,7 @@ import mekanism.common.registries.MekanismModules;
 import mekanism.common.util.MekanismUtils;
 import mekanism.common.util.StorageUtils;
 import meranha.mekaweapons.MekaWeapons;
+import meranha.mekaweapons.client.WeaponsLang;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
@@ -137,6 +138,7 @@ public class ItemMekaTana extends ItemEnergized implements IRadialModuleContaine
         IEnergyContainer energyContainer = StorageUtils.getEnergyContainer(stack, 0);
         long energyNeeded = MathUtils.ceilToLong(MekaWeapons.general.mekaTanaTeleportUsage.get() * (distance / 10D));
         if (energyContainer == null || energyContainer.getEnergy() < energyNeeded) {
+            player.displayClientMessage(WeaponsLang.OUT_OF_ENERGY.translateColored(EnumColor.RED), true);
             return InteractionResultHolder.fail(stack);
         }
 

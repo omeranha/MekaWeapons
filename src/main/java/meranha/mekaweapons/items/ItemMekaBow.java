@@ -26,7 +26,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.Entity;import net.minecraft.world.item.*;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.*;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.EventHooks;
 import org.jetbrains.annotations.NotNull;
@@ -152,7 +153,8 @@ public class ItemMekaBow extends BowItem implements IRadialModuleContainerItem, 
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level world, @NotNull Player player, @NotNull InteractionHand hand) {
         ItemStack bow = player.getItemInHand(hand);
-        if (world.isClientSide && isEnergyInsufficient(bow)) {
+        if (world.isClientSide && !player.isCreative() && isEnergyInsufficient(bow)) {
+            player.displayClientMessage(WeaponsLang.OUT_OF_ENERGY.translateColored(EnumColor.RED), true);
             return InteractionResultHolder.fail(bow);
         }
 

@@ -18,6 +18,7 @@ public enum WeaponsLang implements ILangEntry {
     INFUSER("tooltip", "infuser"),
     INFUSER_HOLDING("tooltip", "infuser_holding"),
 
+    OUT_OF_ENERGY("message", "out_of_energy"),
     BUTTON_INFUSE("gui", "infuse"),
     ALREADY_INFUSED("gui", "already_infused"),
     INFUSER_FULL("gui", "infuser_full"),

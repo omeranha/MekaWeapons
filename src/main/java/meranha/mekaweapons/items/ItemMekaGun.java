@@ -91,8 +91,16 @@ public class ItemMekaGun extends ItemEnergized implements IRadialModuleContainer
 
     @Override
     public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level level, Player player, @NotNull InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!player.isCreative() && isEnergyInsufficient(stack)) {
+            if (level.isClientSide()) {
+                player.displayClientMessage(WeaponsLang.OUT_OF_ENERGY.translateColored(EnumColor.RED), true);
+            }
+            return InteractionResultHolder.fail(stack);
+        }
+
         player.startUsingItem(hand);
-        return InteractionResultHolder.fail(player.getItemInHand(hand));
+        return InteractionResultHolder.fail(stack);
     }
 
     @Override
@@ -238,6 +246,11 @@ public class ItemMekaGun extends ItemEnergized implements IRadialModuleContainer
         }
         if (target.hurt(source, damage) && level instanceof ServerLevel serverLevel) {
             EnchantmentHelper.doPostAttackEffects(serverLevel, target, source);
+            // The laser damage type has no knockback of its own, so the Knockback enchantment is applied by hand.
+            float knockback = EnchantmentHelper.modifyKnockback(serverLevel, stack, target, source, 0.0F);
+            if (knockback > 0) {
+                target.knockback(knockback * 0.5, shooter.getX() - target.getX(), shooter.getZ() - target.getZ());
+            }
         }
     }
 
