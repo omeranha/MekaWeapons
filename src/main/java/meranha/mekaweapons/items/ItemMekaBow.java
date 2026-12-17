@@ -174,6 +174,11 @@ public class ItemMekaBow extends BowItem implements IRadialModuleContainerItem, 
             return;
         }
 
+        ItemStack ammoStack = findAmmo(bow, player, projectileWeaponItem);
+        if (ammoStack.isEmpty()) {
+            return;
+        }
+
         int charge = EventHooks.onArrowLoose(bow, world, player, this.getUseDuration(bow, entity) - timeLeft, true);
         if (charge < 0) {
             return;
@@ -185,7 +190,6 @@ public class ItemMekaBow extends BowItem implements IRadialModuleContainerItem, 
             return;
         }
 
-        ItemStack ammoStack = projectileWeaponItem.getDefaultCreativeAmmo(player, bow);
         List<ItemStack> list = draw(bow, ammoStack, player);
         if (world instanceof ServerLevel serverlevel) {
             if (!list.isEmpty()) {
@@ -195,6 +199,15 @@ public class ItemMekaBow extends BowItem implements IRadialModuleContainerItem, 
 
         world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.0F, 1.0F / (world.getRandom().nextFloat() * 0.4F + 1.2F) + power * 0.5F);
         player.awardStat(Stats.ITEM_USED.get(this));
+    }
+
+    private ItemStack findAmmo(ItemStack bow, Player player, ProjectileWeaponItem weapon) {
+        ItemStack inventoryAmmo = player.getProjectile(bow);
+        if (isModuleEnabled(bow, WeaponsModules.ARROWENERGY_UNIT)) {
+            // A copy is drawn from, so the arrows in the inventory are kept while the arrow type is still respected.
+            return inventoryAmmo.isEmpty() ? weapon.getDefaultCreativeAmmo(player, bow) : inventoryAmmo.copy();
+        }
+        return inventoryAmmo.isEmpty() && player.hasInfiniteMaterials() ? weapon.getDefaultCreativeAmmo(player, bow) : inventoryAmmo;
     }
 
     @Override
@@ -214,7 +227,7 @@ public class ItemMekaBow extends BowItem implements IRadialModuleContainerItem, 
     @NotNull
     @Override
     public AbstractArrow customArrow(@NotNull AbstractArrow arrow, @NotNull ItemStack projectileStack, @NotNull ItemStack weaponStack) {
-        long totalDamage = getTotalDamage(weaponStack);
+        long totalDamage = getFullDamage(weaponStack);
         MekaArrowEntity mekaArrow = new MekaArrowEntity(arrow.level(), arrow, projectileStack, weaponStack, MathUtils.clampToInt(totalDamage));
         mekaArrow.setChemicalEffect(consumeChemical(arrow.level(), weaponStack));
         return mekaArrow;

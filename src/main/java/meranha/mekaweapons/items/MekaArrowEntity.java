@@ -11,6 +11,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundGameEventPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -32,7 +33,10 @@ import java.util.List;
 
 public class MekaArrowEntity extends AbstractArrow {
     private static final String CHEMICAL_EFFECT_KEY = "ChemicalEffect";
+    private static final String LAUNCH_POWER_KEY = "LaunchPower";
+    private static final float FULL_POWER_VELOCITY = 3.0F;
 
+    private float launchPower = 1.0F;
     private IntOpenHashSet piercingIgnoreEntityIds;
     private List<Entity> piercedAndKilledEntities;
     @Nullable
@@ -45,7 +49,10 @@ public class MekaArrowEntity extends AbstractArrow {
     public MekaArrowEntity(Level level, AbstractArrow arrow, ItemStack projectileStack, ItemStack weaponStack, int damage) {
         // the weapon stack has to be passed along so the weapon's module based enchantments apply to the arrow
         super(MekaWeapons.MEKA_ARROW.get(), arrow.getX(), arrow.getY(), arrow.getZ(), level, projectileStack, weaponStack);
-        this.setPickup(!isModuleEnabled(weaponStack, WeaponsModules.ARROWENERGY_UNIT));
+        // The super constructor already makes arrows drawn without consuming ammo creative only, which must not be overridden.
+        if (isModuleEnabled(weaponStack, WeaponsModules.ARROWENERGY_UNIT)) {
+            this.setPickup(false);
+        }
         this.setNoGravity(isModuleEnabled(weaponStack, WeaponsModules.GRAVITYDAMPENER_UNIT));
         this.setBaseDamage(damage);
         this.setOwner(arrow.getOwner());
@@ -60,8 +67,15 @@ public class MekaArrowEntity extends AbstractArrow {
     }
 
     @Override
+    public void shoot(double x, double y, double z, float velocity, float inaccuracy) {
+        launchPower = Mth.clamp(velocity / FULL_POWER_VELOCITY, 0.0F, 1.0F);
+        super.shoot(x, y, z, velocity, inaccuracy);
+    }
+
+    @Override
     public void addAdditionalSaveData(@NotNull CompoundTag tag) {
         super.addAdditionalSaveData(tag);
+        tag.putFloat(LAUNCH_POWER_KEY, launchPower);
         if (chemicalEffect != null) {
             tag.putString(CHEMICAL_EFFECT_KEY, chemicalEffect.getSerializedName());
         }
@@ -70,12 +84,13 @@ public class MekaArrowEntity extends AbstractArrow {
     @Override
     public void readAdditionalSaveData(@NotNull CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        launchPower = tag.contains(LAUNCH_POWER_KEY) ? tag.getFloat(LAUNCH_POWER_KEY) : 1.0F;
         chemicalEffect = tag.contains(CHEMICAL_EFFECT_KEY) ? ChemicalArrowEffect.bySerializedName(tag.getString(CHEMICAL_EFFECT_KEY)) : null;
     }
 
     public void tick() {
         super.tick();
-        // 5 seconds (10 ticks) should be enough to hit something
+        // Gravity dampened arrows fall normally again after 5 seconds (100 ticks) in flight.
         if (this.tickCount > 100 && !this.inGround) {
             this.setNoGravity(false);
         }
@@ -85,7 +100,7 @@ public class MekaArrowEntity extends AbstractArrow {
     @SuppressWarnings("ConstantValue")
     public void onHitEntity(EntityHitResult result) {
         Entity entity = result.getEntity();
-        double baseDamage = this.getBaseDamage();
+        double baseDamage = this.getBaseDamage() * launchPower;
         Entity player = this.getOwner();
         DamageSource damagesource = this.damageSources().arrow(this, (player != null) ? player : this);
         Level level = this.level();
