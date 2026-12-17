@@ -6,6 +6,7 @@ import mekanism.api.functions.TriConsumer;
 import mekanism.common.network.IMekanismPacket;
 import mekanism.common.network.PacketUtils;
 import meranha.mekaweapons.MekaWeapons;
+import meranha.mekaweapons.items.ItemMagnetizer;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -39,7 +40,7 @@ public record PacketWeaponItemGuiInteract(ItemGuiInteraction interaction, Intera
     public void handle(IPayloadContext context) {
         Player player = context.player();
         ItemStack stack = player.getItemInHand(hand);
-        if (!stack.isEmpty()) {
+        if (!stack.isEmpty() && stack.getItem() instanceof ItemMagnetizer) {
             interaction.consume(stack, player, extra);
         }
     }
