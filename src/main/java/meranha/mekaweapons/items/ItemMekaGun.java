@@ -21,6 +21,7 @@ import meranha.mekaweapons.items.modules.WeaponsModules;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.damagesource.DamageSource;
@@ -35,6 +36,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -101,7 +103,7 @@ public class ItemMekaGun extends ItemEnergized implements IRadialModuleContainer
         }
 
         int heat = getHeat(stack);
-        if (isEnergyInsufficient(stack) || heat >= MekaWeapons.general.mekaGunMaxHeat.get()) {
+        if ((!player.isCreative() && isEnergyInsufficient(stack)) || heat >= MekaWeapons.general.mekaGunMaxHeat.get()) {
             player.releaseUsingItem();
             return;
         }
@@ -121,7 +123,7 @@ public class ItemMekaGun extends ItemEnergized implements IRadialModuleContainer
 
         LaserHit hit = traceLaser(level, player, 1.0F);
         if (hit.entity() != null) {
-            damageLaserHit(level, stack, hit.entity());
+            damageLaserHit(level, player, stack, hit.entity());
         }
     }
 
@@ -198,12 +200,14 @@ public class ItemMekaGun extends ItemEnergized implements IRadialModuleContainer
         return new LaserHit(closest, projectPoint(from, dir, closest.position()));
     }
 
-    private void damageLaserHit(Level level, ItemStack stack, LivingEntity target) {
-        if (target.isInvulnerable() || target.isInvulnerableTo(MekanismDamageTypes.LASER.source(level))) {
+    private void damageLaserHit(Level level, Player shooter, ItemStack stack, LivingEntity target) {
+        // The shooter is both the direct and the causing entity so kills credit the player (XP, player-only drops) and the weapon's enchantments, such as Looting, apply.
+        DamageSource source = MekanismDamageTypes.LASER.source(level.registryAccess(), shooter, shooter);
+        if (target.isInvulnerable() || target.isInvulnerableTo(source)) {
             return;
         }
 
-        float damage = getTotalDamage(stack);
+        float damage = getFullDamage(stack);
         float remainingDamage = damage;
         double dissipation = 0;
         double refraction = 0;
@@ -232,7 +236,9 @@ public class ItemMekaGun extends ItemEnergized implements IRadialModuleContainer
         if (!target.fireImmune()) {
             target.igniteForSeconds((int)damage);
         }
-        target.hurt(MekanismDamageTypes.LASER.source(level), damage);
+        if (target.hurt(source, damage) && level instanceof ServerLevel serverLevel) {
+            EnchantmentHelper.doPostAttackEffects(serverLevel, target, source);
+        }
     }
 
     @Override
