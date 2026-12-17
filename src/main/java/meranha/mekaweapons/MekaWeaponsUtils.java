@@ -66,60 +66,66 @@ public class MekaWeaponsUtils {
         }
 
         long energy = getBaseEnergyUsage(weaponStack);
+        IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(weaponStack);
+        if (container == null) {
+            return energy;
+        }
+
         if (weaponStack.getItem() instanceof ItemMekaBow) {
-            if (isModuleEnabled(weaponStack, WeaponsModules.ARROWENERGY_UNIT)) {
+            if (container.hasEnabled(WeaponsModules.ARROWENERGY_UNIT)) {
                 energy += MekaWeapons.general.mekaBowEnergyArrowUsage.get();
             }
 
-            if (isModuleEnabled(weaponStack, WeaponsModules.AUTOFIRE_UNIT)) {
+            if (container.hasEnabled(WeaponsModules.AUTOFIRE_UNIT)) {
                 energy += MekaWeapons.general.mekabowAutoFireEnergyUsage.get();
             }
 
-            if (isModuleEnabled(weaponStack, WeaponsModules.GRAVITYDAMPENER_UNIT)) {
+            if (container.hasEnabled(WeaponsModules.GRAVITYDAMPENER_UNIT)) {
                 energy += MekaWeapons.general.mekabowGravityDampenerUsage.get();
             }
 
-            IModule<?> drawSpeedUnit = getEnabledModule(weaponStack, WeaponsModules.DRAWSPEED_UNIT);
-            if (drawSpeedUnit != null) {
-                energy += drawSpeedUnit.getInstalledCount() * MekaWeapons.general.mekabowDrawSpeedUsage.get();
+            if (container.hasEnabled(WeaponsModules.DRAWSPEED_UNIT)) {
+                energy += container.installedCount(WeaponsModules.DRAWSPEED_UNIT) * MekaWeapons.general.mekabowDrawSpeedUsage.get();
             }
 
-            if (isModuleEnabled(weaponStack, WeaponsModules.LOOTING_UNIT)) {
+            if (container.hasEnabled(WeaponsModules.LOOTING_UNIT)) {
                 energy += MekaWeapons.general.mekaBowLootingEnergyUsage.get();
             }
 
-            if (isModuleEnabled(weaponStack, WeaponsModules.PUNCH_UNIT)) {
+            if (container.hasEnabled(WeaponsModules.PUNCH_UNIT)) {
                 energy += MekaWeapons.general.mekaBowPunchEnergyUsage.get();
             }
 
-            if (isModuleEnabled(weaponStack, WeaponsModules.CHEMICALARROW_UNIT)) {
+            if (container.hasEnabled(WeaponsModules.CHEMICALARROW_UNIT)) {
                 energy += MekaWeapons.general.chemicalArrowsEnergyUsage.get();
             }
         } else if (weaponStack.getItem() instanceof ItemMekaTana) {
-            if (isModuleEnabled(weaponStack, WeaponsModules.SWEEPING_UNIT)) {
+            if (container.hasEnabled(WeaponsModules.SWEEPING_UNIT)) {
                 energy += MekaWeapons.general.mekaTanaSweepingEnergyUsage.get();
             }
 
-            if (isModuleEnabled(weaponStack, WeaponsModules.LOOTING_UNIT)) {
+            if (container.hasEnabled(WeaponsModules.LOOTING_UNIT)) {
                 energy += MekaWeapons.general.mekaTanaLootingEnergyUsage.get();
             }
 
-            if (isModuleEnabled(weaponStack, WeaponsModules.FIREASPECT_UNIT)) {
+            if (container.hasEnabled(WeaponsModules.FIREASPECT_UNIT)) {
                 energy += MekaWeapons.general.mekaTanaFireAspectEnergyUsage.get();
             }
 
-            if (isModuleEnabled(weaponStack, WeaponsModules.KNOCKBACK_UNIT)) {
+            if (container.hasEnabled(WeaponsModules.KNOCKBACK_UNIT)) {
                 energy += MekaWeapons.general.mekaTanaKnockbackEnergyUsage.get();
             }
         } else if (weaponStack.getItem() instanceof ItemMekaGun) {
-            if (isModuleEnabled(weaponStack, WeaponsModules.LOOTING_UNIT)) {
+            if (container.hasEnabled(WeaponsModules.LOOTING_UNIT)) {
                 energy += MekaWeapons.general.mekaGunLootingEnergyUsage.get();
             }
 
-            energy += getEnabledModuleCount(weaponStack, WeaponsModules.COOLING_UNIT) * MekaWeapons.general.mekaGunCoolingEnergyUsage.get();
+            if (container.hasEnabled(WeaponsModules.COOLING_UNIT)) {
+                energy += container.installedCount(WeaponsModules.COOLING_UNIT) * MekaWeapons.general.mekaGunCoolingEnergyUsage.get();
+            }
         }
 
-        IModule<AdvancedAttackAmplificationUnit> attackAmplificationUnit = getEnabledModule(weaponStack, WeaponsModules.ATTACKAMPLIFICATION_UNIT);
+        IModule<AdvancedAttackAmplificationUnit> attackAmplificationUnit = container.getIfEnabled(WeaponsModules.ATTACKAMPLIFICATION_UNIT);
         if (attackAmplificationUnit != null) {
             energy *= Math.max(1, attackAmplificationUnit.getCustomInstance().attackDamage().ordinal());
         }
