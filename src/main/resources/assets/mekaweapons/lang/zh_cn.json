@@ -32,7 +32,6 @@
 	"module.mekaweapons.autofire_unit": "自动射击单元",
 	"module.mekaweapons.drawspeed_unit": "快速充能单元",
 	"module.mekaweapons.gravitydampener_unit": "重力抵抗单元",
-	"module.mekaweapons.arrowvelocity_unit": "破风单元",
 	"module.mekaweapons.attackamplification_unit": "高级攻击增强单元",
 	"module.mekaweapons.sweeping_unit": "横扫单元",
 	"module.mekaweapons.looting_unit": "抢夺单元",
@@ -50,7 +49,6 @@
 	"description.mekaweapons.autofire_unit": "Meka科技弓完全充能后将自动持续射击。",
 	"description.mekaweapons.drawspeed_unit": "提高Meka科技弓的蓄力速度。",
 	"description.mekaweapons.gravitydampener_unit": "用反物质的力量对抗重力，完全充能后射出的箭矢将无视重力的影响而笔直飞行。",
-	"description.mekaweapons.arrowvelocity_unit": "减少空气阻力，提高箭矢飞行速度。",
 	"description.mekaweapons.attackamplification_unit": "利用稳定的原子能增强武器的攻击输出。",
 	"description.mekaweapons.sweeping_unit": "允许Meka武士刀使用横扫攻击。",
 	"description.mekaweapons.looting_unit": "使用Meka武器时，使生物掉落更多的物品，并提高稀有物品掉落概率。",
@@ -63,5 +61,20 @@
 
 	"gui.mekaweapons.render_tana": "切换背部显示Meka武士刀",
 	"gui.mekaweapons.render_bow": "切换背部显示Meka科技弓",
-	"gui.mekaweapons.render_gun": "切换背部显示Meka激光枪"
+	"gui.mekaweapons.render_gun": "切换背部显示Meka激光枪",
+	"item.mekaweapons.enchantment_infuser": "附魔注入器",
+	"tooltip.mekaweapons.infuser": "将附魔书上的附魔转移到武器上安装的附魔模块中。",
+	"tooltip.mekaweapons.infuser_holding": "持有:",
+	"gui.mekaweapons.infuse": "应用",
+	"gui.mekaweapons.already_infused": "已注入",
+	"gui.mekaweapons.infuser_full": "已满",
+	"gui.mekaweapons.infuser_not_supported": "不支持",
+	"gui.mekaweapons.infuser_incompatible": "附魔冲突",
+	"gui.mekaweapons.infuser_remove": "移除并作为附魔书返还",
+	"gui.mekaweapons.infuser_ready": "就绪",
+	"gui.mekaweapons.infuser_stored": "已存储: %s/%s",
+	"module.mekaweapons.chemicalarrow_dump": "倾倒储存的化学品",
+	"module.mekaweapons.enchantment_unit": "附魔模块",
+	"module.mekaweapons.enchantments": "已注入的附魔",
+	"description.mekaweapons.enchantment_unit": "最多可容纳4个通过附魔注入器从附魔书注入的附魔,并将其应用于武器。"
 }

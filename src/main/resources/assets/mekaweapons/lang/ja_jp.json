@@ -32,7 +32,6 @@
 	"module.mekaweapons.autofire_unit": "自動発射ユニット",
 	"module.mekaweapons.drawspeed_unit": "弓引き速度向上ユニット",
 	"module.mekaweapons.gravitydampener_unit": "重力抑制ユニット",
-	"module.mekaweapons.arrowvelocity_unit": "矢加速ユニット",
 	"module.mekaweapons.attackamplification_unit": "高度な攻撃増幅ユニット",
 	"module.mekaweapons.sweeping_unit": "スイープ攻撃ユニット",
 	"module.mekaweapons.looting_unit": "ドロップ増加ユニット",
@@ -50,7 +49,6 @@
 	"description.mekaweapons.autofire_unit": "Meka-Bowの弦を引ききると矢が自動で発射されるようになります。",
 	"description.mekaweapons.drawspeed_unit": "Meka-Bowの弦を引く速度が向上します。",
 	"description.mekaweapons.gravitydampener_unit": "反物質の力を使用して矢の重力を抑制します。完全に引ききったMeka-Bowから発射される矢は対象に直行します。",
-	"description.mekaweapons.arrowvelocity_unit": "矢の発射速度を向上させます。",
 	"description.mekaweapons.attackamplification_unit": "安定化された原子エネルギーで武器の攻撃力を増幅します。",
 	"description.mekaweapons.sweeping_unit": "Meka-Tanaでスイープ攻撃ができるようになります。",
 	"description.mekaweapons.looting_unit": "Meka武器の使用時、Mobのドロップ数とレアドロップの確率が増加します。",
@@ -63,5 +61,20 @@
 
 	"gui.mekaweapons.render_tana": "背中へのMeka-Tanaの表示を切り替え",
 	"gui.mekaweapons.render_bow": "背中へのMeka-Bowの表示を切り替え",
-	"gui.mekaweapons.render_gun": "背中へのMeka-Gunの表示を切り替え"
+	"gui.mekaweapons.render_gun": "背中へのMeka-Gunの表示を切り替え",
+	"item.mekaweapons.enchantment_infuser": "エンチャント注入器",
+	"tooltip.mekaweapons.infuser": "エンチャントされた本のエンチャントを、武器に取り付けたエンチャントユニットへ移します。",
+	"tooltip.mekaweapons.infuser_holding": "保持中:",
+	"gui.mekaweapons.infuse": "適用",
+	"gui.mekaweapons.already_infused": "注入済み",
+	"gui.mekaweapons.infuser_full": "満杯",
+	"gui.mekaweapons.infuser_not_supported": "非対応",
+	"gui.mekaweapons.infuser_incompatible": "エンチャントが競合しています",
+	"gui.mekaweapons.infuser_remove": "取り除いて本として返す",
+	"gui.mekaweapons.infuser_ready": "準備完了",
+	"gui.mekaweapons.infuser_stored": "保存数: %s/%s",
+	"module.mekaweapons.chemicalarrow_dump": "貯蔵した化学物質を排出",
+	"module.mekaweapons.enchantment_unit": "エンチャントユニット",
+	"module.mekaweapons.enchantments": "注入されたエンチャント",
+	"description.mekaweapons.enchantment_unit": "エンチャント注入器を使って本から注入したエンチャントを最大4つまで保持し、武器に適用します。"
 }

@@ -32,7 +32,6 @@
 	"module.mekaweapons.autofire_unit": "자동 발사 기구",
 	"module.mekaweapons.drawspeed_unit": "당김 속도 기구",
 	"module.mekaweapons.gravitydampener_unit": "중력 완충 기구",
-	"module.mekaweapons.arrowvelocity_unit": "화살 속도 기구",
 	"module.mekaweapons.attackamplification_unit": "고급 공격 증폭 기구",
 	"module.mekaweapons.sweeping_unit": "휩쓸기 기구",
 	"module.mekaweapons.looting_unit": "약탈 기구",
@@ -50,7 +49,6 @@
 	"description.mekaweapons.autofire_unit": "메카-보우가 최대로 충전되면 자동으로 발사시킵니다.",
 	"description.mekaweapons.drawspeed_unit": "메카-보우의 시위를 당기는 속도를 증가시킵니다.",
 	"description.mekaweapons.gravitydampener_unit": "반물질의 힘으로 중력을 조종합니다. 최대로 충전된 화살은 목표를 향해 일직선으로 날아갑니다.",
-	"description.mekaweapons.arrowvelocity_unit": "화살의 속도를 증가시킵니다.",
 	"description.mekaweapons.attackamplification_unit": "안정화된 원자 에너지로 무기의 공격력을 증폭시킵니다.",
 	"description.mekaweapons.sweeping_unit": "메카-타나로 휩쓸기 공격을 할 수 있게 합니다.",
 	"description.mekaweapons.looting_unit": "메카-웨폰을 사용할 때 몹이 더 많은 아이템을 떨어뜨리고 희귀 아이템이 나올 확률이 증가합니다.",
@@ -63,5 +61,20 @@
 
 	"gui.mekaweapons.render_tana": "등에 메카-타나 표시 전환",
 	"gui.mekaweapons.render_bow": "등에 메카-보우 표시 전환",
-	"gui.mekaweapons.render_gun": "등에 메카-건 표시 전환"
+	"gui.mekaweapons.render_gun": "등에 메카-건 표시 전환",
+	"item.mekaweapons.enchantment_infuser": "마법부여 주입기",
+	"tooltip.mekaweapons.infuser": "마법이 부여된 책의 마법부여를 무기에 설치된 마법부여 유닛으로 옮깁니다.",
+	"tooltip.mekaweapons.infuser_holding": "보관 중:",
+	"gui.mekaweapons.infuse": "적용",
+	"gui.mekaweapons.already_infused": "이미 주입됨",
+	"gui.mekaweapons.infuser_full": "가득 참",
+	"gui.mekaweapons.infuser_not_supported": "지원되지 않음",
+	"gui.mekaweapons.infuser_incompatible": "마법부여 충돌",
+	"gui.mekaweapons.infuser_remove": "제거하고 책으로 돌려받기",
+	"gui.mekaweapons.infuser_ready": "준비됨",
+	"gui.mekaweapons.infuser_stored": "저장됨: %s/%s",
+	"module.mekaweapons.chemicalarrow_dump": "저장된 화학물질 비우기",
+	"module.mekaweapons.enchantment_unit": "마법부여 유닛",
+	"module.mekaweapons.enchantments": "주입된 마법부여",
+	"description.mekaweapons.enchantment_unit": "마법부여 주입기로 마법이 부여된 책에서 주입한 마법부여를 최대 4개까지 담고 무기에 적용합니다."
 }
