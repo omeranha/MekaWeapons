@@ -417,7 +417,7 @@
 				"north": {"uv": [6, 11, 10, 12], "texture": "#1", "tintindex": 0},
 				"east": {"uv": [3, 10, 13.1, 12.5], "texture": "#1", "tintindex": 0},
 				"south": {"uv": [6, 11, 10, 13], "texture": "#1", "tintindex": 0},
-				"west": {"uv": [0, 0, 1.1, 0.5], "texture": "#1"},
+				"west": {"uv": [0, 0, 1.1, 0.5], "texture": "#1", "tintindex": 0},
 				"up": {"uv": [0, 0, 4, 4], "texture": "#1", "tintindex": 0},
 				"down": {"uv": [8, 8, 12, 12], "texture": "#1", "tintindex": 0}
 			}
