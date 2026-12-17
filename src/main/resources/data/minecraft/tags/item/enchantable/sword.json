@@ -3,6 +3,14 @@
     {
       "id": "mekaweapons:meka_tana",
       "required": false
+    },
+    {
+      "id": "mekaweapons:meka_bow",
+      "required": false
+    },
+    {
+      "id": "mekaweapons:meka_gun",
+      "required": false
     }
   ]
 }
