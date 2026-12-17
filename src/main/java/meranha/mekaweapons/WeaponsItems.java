@@ -1,10 +1,7 @@
 package meranha.mekaweapons;
 
-import mekanism.api.AutomationType;
 import mekanism.api.functions.ConstantPredicates;
 import mekanism.common.attachments.containers.ContainerType;
-import mekanism.common.attachments.containers.chemical.ChemicalTanksBuilder;
-import mekanism.common.attachments.containers.chemical.ComponentBackedChemicalTank;
 import mekanism.common.attachments.containers.energy.ComponentBackedNoClampEnergyContainer;
 import mekanism.common.attachments.containers.energy.EnergyContainersBuilder;
 import mekanism.common.capabilities.energy.BasicEnergyContainer;
@@ -17,7 +14,6 @@ import meranha.mekaweapons.items.ItemMagnetizer;
 import meranha.mekaweapons.items.ItemMekaBow;
 import meranha.mekaweapons.items.ItemMekaGun;
 import meranha.mekaweapons.items.ItemMekaTana;
-import meranha.mekaweapons.items.modules.ChemicalArrowEffect;
 import meranha.mekaweapons.items.modules.WeaponsModules;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;

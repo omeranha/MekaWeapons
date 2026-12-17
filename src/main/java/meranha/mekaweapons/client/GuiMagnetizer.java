@@ -6,7 +6,6 @@ import mekanism.client.gui.element.custom.GuiFrequencySelector;
 import mekanism.common.content.entangloporter.InventoryFrequency;
 import mekanism.common.lib.frequency.FrequencyType;
 import mekanism.common.network.PacketUtils;
-import mekanism.common.network.to_server.PacketItemGuiInteract;
 import mekanism.common.util.MekanismUtils;
 import meranha.mekaweapons.MekaWeapons;
 import net.minecraft.client.gui.components.Tooltip;
@@ -14,7 +13,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import mekanism.client.gui.element.custom.GuiFrequencySelector.IItemGuiFrequencySelector;
-import net.minecraft.world.item.ItemStack;
 
 public class GuiMagnetizer extends GuiMekanism<MagnetizerContainer> implements IItemGuiFrequencySelector<InventoryFrequency, MagnetizerContainer> {
     private static final ResourceLocation SILK = MekanismUtils.getResource(MekanismUtils.ResourceType.GUI, "switch/silk.png");

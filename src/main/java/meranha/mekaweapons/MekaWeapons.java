@@ -5,7 +5,6 @@ import java.util.Map;
 
 import mekanism.api.gear.IModule;
 import mekanism.api.gear.IModuleHelper;
-import mekanism.client.render.item.MekaSuitBarDecorator;
 import mekanism.common.content.gear.shared.ModuleColorModulationUnit;
 import mekanism.common.lib.Color;
 import mekanism.common.lib.Version;
