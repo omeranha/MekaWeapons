@@ -78,5 +78,8 @@
 	"module.mekaweapons.enchantments": "已注入的附魔",
 	"description.mekaweapons.enchantment_unit": "最多可容纳4个通过附魔注入器从附魔书注入的附魔,并将其应用于武器。",
 	"message.mekaweapons.out_of_energy": "能量不足",
-	"item.mekaweapons.meka_rifle": "Meka步枪"
+	"item.mekaweapons.meka_rifle": "Meka步枪",
+	"entity.mekaweapons.plasma_shell": "等离子炮弹",
+	"module.mekaweapons.plasmablast_unit": "等离子爆破单元",
+	"description.mekaweapons.plasmablast_unit": "使Meka步枪的炮弹爆发出灼热的等离子冲击波。每增加一个单元，冲击范围更大。"
 }

@@ -25,6 +25,7 @@ public class WeaponsStartupConfig extends BaseMekanismConfig {
     public final CachedIntValue maxFireAspectUnits;
     public final CachedIntValue maxKnockbackUnits;
     public final CachedIntValue maxCoolingUnits;
+    public final CachedIntValue maxPlasmaBlastUnits;
 
     WeaponsStartupConfig() {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -38,6 +39,7 @@ public class WeaponsStartupConfig extends BaseMekanismConfig {
         maxFireAspectUnits = CachedIntValue.wrap(this, WeaponsConfigTranslations.MAX_FIRE_ASPECT_UNITS.applyToBuilder(builder).defineInRange("max_fire_aspect_units", 2, 1, 10));
         maxKnockbackUnits = CachedIntValue.wrap(this, WeaponsConfigTranslations.MAX_KNOCKBACK_UNITS.applyToBuilder(builder).defineInRange("max_knockback_units", 2, 1, 10));
         maxCoolingUnits = CachedIntValue.wrap(this, WeaponsConfigTranslations.MAX_COOLING_UNITS.applyToBuilder(builder).defineInRange("max_cooling_units", 4, 1, 10));
+        maxPlasmaBlastUnits = CachedIntValue.wrap(this, WeaponsConfigTranslations.MAX_PLASMA_BLAST_UNITS.applyToBuilder(builder).defineInRange("max_plasma_blast_units", 3, 1, 5));
         builder.pop();
 
         this.configSpec = builder.build();

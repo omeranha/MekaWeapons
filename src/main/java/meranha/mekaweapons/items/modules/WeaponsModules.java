@@ -46,6 +46,8 @@ public class WeaponsModules {
 
     public static final ModuleRegistryObject<?> COOLING_UNIT = MODULES.registerMarker("cooling_unit", () -> WeaponsItems.MODULE_COOLING,
             builder -> builder.maxStackSize(MekaWeapons.startup.maxCoolingUnits.getOrDefault()));
+    public static final ModuleRegistryObject<?> PLASMABLAST_UNIT = MODULES.registerMarker("plasmablast_unit", () -> WeaponsItems.MODULE_PLASMABLAST,
+            builder -> builder.maxStackSize(MekaWeapons.startup.maxPlasmaBlastUnits.getOrDefault()));
     public static final ModuleRegistryObject<ChemicalArrowUnit> CHEMICALARROW_UNIT = MODULES.register("chemicalarrow_unit", module -> new ChemicalArrowUnit(), () -> WeaponsItems.MODULE_CHEMICALARROW,
             builder -> builder.addConfig(ModuleBooleanConfig.create(ChemicalArrowUnit.DUMP, false)));
 

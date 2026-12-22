@@ -13,6 +13,7 @@ import meranha.mekaweapons.items.ItemEnchantmentInfuser;
 import meranha.mekaweapons.items.ItemMagnetizer;
 import meranha.mekaweapons.items.ItemMekaBow;
 import meranha.mekaweapons.items.ItemMekaGun;
+import meranha.mekaweapons.items.ItemMekaRifle;
 import meranha.mekaweapons.items.ItemMekaTana;
 import meranha.mekaweapons.items.modules.WeaponsModules;
 import net.minecraft.world.item.Item;
@@ -46,7 +47,12 @@ public class WeaponsItems {
 
     public static final ItemRegistryObject<ItemMagnetizer> MAGNETIZER = ITEMS.registerUnburnable("magnetizer", ItemMagnetizer::new);
     public static final ItemRegistryObject<ItemEnchantmentInfuser> ENCHANTMENT_INFUSER = ITEMS.registerUnburnable("enchantment_infuser", ItemEnchantmentInfuser::new);
-    public static final ItemRegistryObject<Item> MEKA_RIFLE = ITEMS.registerUnburnable("meka_rifle", properties -> new Item(properties.rarity(Rarity.EPIC).stacksTo(1)));
+    public static final ItemRegistryObject<ItemMekaRifle> MEKA_RIFLE = ITEMS.registerUnburnable("meka_rifle", ItemMekaRifle::new)
+            .addAttachedContainerCapabilities(ContainerType.ENERGY, () -> EnergyContainersBuilder.builder()
+                    .addContainer((type, attachedTo, containerIndex) -> new ComponentBackedNoClampEnergyContainer(attachedTo, containerIndex, BasicEnergyContainer.manualOnly,
+                            ConstantPredicates.alwaysTrue(), () -> ModuleEnergyUnit.getChargeRate(attachedTo, MekaWeapons.general.mekaRifleBaseChargeRate),
+                            () -> ModuleEnergyUnit.getEnergyCapacity(attachedTo, MekaWeapons.general.mekaRifleBaseEnergyCapacity)))
+                    .build(), MekaWeapons.general);
     public static final ItemRegistryObject<Item> KATANA_BLADE = ITEMS.register("katana_blade");
     public static final ItemRegistryObject<Item> BOW_RISER = ITEMS.register("bow_riser");
     public static final ItemRegistryObject<Item> BOW_LIMB = ITEMS.register("bow_limb");
@@ -62,6 +68,7 @@ public class WeaponsItems {
     public static final ItemRegistryObject<ItemModule> MODULE_FIREASPECT = ITEMS.registerModule(WeaponsModules.FIREASPECT_UNIT, Rarity.UNCOMMON);
     public static final ItemRegistryObject<ItemModule> MODULE_KNOCKBACK = ITEMS.registerModule(WeaponsModules.KNOCKBACK_UNIT, Rarity.UNCOMMON);
     public static final ItemRegistryObject<ItemModule> MODULE_COOLING = ITEMS.registerModule(WeaponsModules.COOLING_UNIT, Rarity.RARE);
+    public static final ItemRegistryObject<ItemModule> MODULE_PLASMABLAST = ITEMS.registerModule(WeaponsModules.PLASMABLAST_UNIT, Rarity.EPIC);
     public static final ItemRegistryObject<ItemModule> MODULE_CHEMICALARROW = ITEMS.registerModule(WeaponsModules.CHEMICALARROW_UNIT, Rarity.EPIC);
     public static final ItemRegistryObject<ItemModule> MODULE_ENCHANTMENT = ITEMS.registerModule(WeaponsModules.ENCHANTMENT_UNIT, Rarity.EPIC);
 }

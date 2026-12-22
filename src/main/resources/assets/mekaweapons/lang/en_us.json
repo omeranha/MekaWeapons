@@ -79,5 +79,8 @@
 	"gui.mekaweapons.render_bow": "Toggle Meka-Bow render on back",
 	"gui.mekaweapons.render_gun": "Toggle Meka-Gun render on back",
 	"message.mekaweapons.out_of_energy": "Not enough energy",
-	"item.mekaweapons.meka_rifle": "Meka-Rifle"
+	"item.mekaweapons.meka_rifle": "Meka-Rifle",
+	"entity.mekaweapons.plasma_shell": "Plasma Shell",
+	"module.mekaweapons.plasmablast_unit": "Plasma Blast Unit",
+	"description.mekaweapons.plasmablast_unit": "Makes Meka-Rifle shells burst into a burning plasma blast. Each extra unit widens the blast."
 }

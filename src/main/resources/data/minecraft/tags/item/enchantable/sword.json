@@ -11,6 +11,10 @@
     {
       "id": "mekaweapons:meka_gun",
       "required": false
+    },
+    {
+      "id": "mekaweapons:meka_rifle",
+      "required": false
     }
   ]
 }

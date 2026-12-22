@@ -78,5 +78,8 @@
 	"module.mekaweapons.enchantments": "Внедрённые зачарования",
 	"description.mekaweapons.enchantment_unit": "Вмещает до 4 зачарований, перенесённых из зачарованных книг с помощью инфузора зачарований, и применяет их к оружию.",
 	"message.mekaweapons.out_of_energy": "Недостаточно энергии",
-	"item.mekaweapons.meka_rifle": "Meka-Винтовка"
+	"item.mekaweapons.meka_rifle": "Meka-Винтовка",
+	"entity.mekaweapons.plasma_shell": "Плазменный снаряд",
+	"module.mekaweapons.plasmablast_unit": "Модуль плазменного взрыва",
+	"description.mekaweapons.plasmablast_unit": "Снаряды Meka-Винтовки взрываются жгучей плазменной волной. Каждый дополнительный модуль расширяет взрыв."
 }

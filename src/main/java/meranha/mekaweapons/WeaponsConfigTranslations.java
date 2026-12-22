@@ -65,6 +65,20 @@ public enum WeaponsConfigTranslations implements IConfigTranslation {
     MEKA_GUN_BASE_CHARGE_RATE("meka_gun.base_charge_rate", "Base Charge Rate", "Base charge rate of Meka-Gun."),
     MEKA_GUN_ENCHANTMENTS("meka_gun.enchantments", "Enchantments", "Whether Meka-Gun can be enchanted. False by default. Use at your own risk."),
 
+    MEKA_RIFLE("meka_rifle", "Meka-Rifle", "Meka-Rifle Settings", true),
+    MEKA_RIFLE_BASE_DAMAGE("meka_rifle.base_damage", "Base Damage", "Damage of a Meka-Rifle plasma shell to the entity it hits. Entities caught in a Plasma Blast Unit blast take less."),
+    MEKA_RIFLE_ENERGY_USAGE("meka_rifle.energy_usage", "Energy Usage", "Cost in Joules of each Meka-Rifle shot."),
+    MEKA_RIFLE_LOOTING_ENERGY_USAGE("meka_rifle.looting_energy_usage", "Looting Energy Usage", "Additional cost in Joules of using Meka-Rifle to apply Looting effect."),
+    MEKA_RIFLE_BLAST_ENERGY_USAGE("meka_rifle.blast_energy_usage", "Blast Energy Usage", "Additional cost in Joules of each Meka-Rifle shot for every installed Plasma Blast Unit."),
+    MEKA_RIFLE_FIRE_INTERVAL("meka_rifle.fire_interval", "Fire Interval", "Ticks between shots of Meka-Rifle while the use key is held."),
+    MEKA_RIFLE_SHELL_SPEED("meka_rifle.shell_speed", "Shell Speed", "Speed of a plasma shell, in blocks per tick. Plasma shells fly straight and are not affected by gravity."),
+    MEKA_RIFLE_BLAST_RADIUS("meka_rifle.blast_radius", "Blast Radius", "Radius in blocks of the blast with one Plasma Blast Unit installed. Plasma shells never damage blocks."),
+    MEKA_RIFLE_BLAST_RADIUS_PER_UNIT("meka_rifle.blast_radius_per_extra_unit", "Blast Radius Per Extra Unit", "Blocks added to the blast radius for each Plasma Blast Unit installed after the first."),
+    MEKA_RIFLE_BURN_SECONDS("meka_rifle.burn_seconds", "Burn Seconds", "Seconds a target in the middle of a plasma blast burns for. Set to 0 to disable burning."),
+    MEKA_RIFLE_BASE_ENERGY_CAPACITY("meka_rifle.base_energy_capacity", "Base Energy Capacity", "Base energy capacity of Meka-Rifle."),
+    MEKA_RIFLE_BASE_CHARGE_RATE("meka_rifle.base_charge_rate", "Base Charge Rate", "Base charge rate of Meka-Rifle."),
+    MEKA_RIFLE_ENCHANTMENTS("meka_rifle.enchantments", "Enchantments", "Whether Meka-Rifle can be enchanted. False by default. Use at your own risk."),
+
     WIRELESS_CHARGE_RATE("wireless_charger_energy_rate", "Wireless Charger Energy Rate", "Transfer energy rate of the Wireless Charger (Magnetizer), in Joules per tick."),
     MODULE_DAMAGE_MODE("module_damage_mode", "Module Damage Mode", "Determines the damage mode of advanced attack amplification modules."),
     MODULE_DAMAGE_CUSTOM("module_damage_custom", "Module Custom Damage", "Determines how much damage advanced attack amplification modules add to weapons. Used only when damage_mode is CUSTOM."),
@@ -76,7 +90,8 @@ public enum WeaponsConfigTranslations implements IConfigTranslation {
     MAX_PUNCH_UNITS("module_limits.max_punch_units", "Max Punch Units", "Maximum amount of Punch Units installable on Meka-Bow. Acts as the Punch enchantment level."),
     MAX_FIRE_ASPECT_UNITS("module_limits.max_fire_aspect_units", "Max Fire Aspect Units", "Maximum amount of Fire Aspect Units installable on Meka-Tana. Acts as the Fire Aspect enchantment level."),
     MAX_KNOCKBACK_UNITS("module_limits.max_knockback_units", "Max Knockback Units", "Maximum amount of Knockback Units installable on Meka-Tana. Acts as the Knockback enchantment level."),
-    MAX_COOLING_UNITS("module_limits.max_cooling_units", "Max Cooling Units", "Maximum amount of Cooling Units installable on Meka-Gun.");
+    MAX_COOLING_UNITS("module_limits.max_cooling_units", "Max Cooling Units", "Maximum amount of Cooling Units installable on Meka-Gun."),
+    MAX_PLASMA_BLAST_UNITS("module_limits.max_plasma_blast_units", "Max Plasma Blast Units", "Maximum amount of Plasma Blast Units installable on Meka-Rifle. Each unit widens the blast.");
 
 
     private final String key;

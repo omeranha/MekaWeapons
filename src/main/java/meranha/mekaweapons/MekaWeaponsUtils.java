@@ -16,6 +16,7 @@ import mekanism.common.attachments.containers.ContainerType;
 import mekanism.common.util.MekanismUtils;
 import meranha.mekaweapons.client.WeaponsLang;
 import meranha.mekaweapons.items.ItemMekaGun;
+import meranha.mekaweapons.items.ItemMekaRifle;
 import meranha.mekaweapons.items.modules.WeaponsModules;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -54,6 +55,7 @@ public class MekaWeaponsUtils {
             case ItemMekaBow ignored -> MekaWeapons.general.mekaBowEnergyUsage;
             case ItemMekaTana ignored -> MekaWeapons.general.mekaTanaEnergyUsage;
             case ItemMekaGun ignored -> MekaWeapons.general.mekaGunEnergyUsage;
+            case ItemMekaRifle ignored -> MekaWeapons.general.mekaRifleEnergyUsage;
             default -> null;
         };
 
@@ -123,6 +125,14 @@ public class MekaWeaponsUtils {
             if (container.hasEnabled(WeaponsModules.COOLING_UNIT)) {
                 energy += container.installedCount(WeaponsModules.COOLING_UNIT) * MekaWeapons.general.mekaGunCoolingEnergyUsage.get();
             }
+        } else if (weaponStack.getItem() instanceof ItemMekaRifle) {
+            if (container.hasEnabled(WeaponsModules.LOOTING_UNIT)) {
+                energy += MekaWeapons.general.mekaRifleLootingEnergyUsage.get();
+            }
+
+            if (container.hasEnabled(WeaponsModules.PLASMABLAST_UNIT)) {
+                energy += container.installedCount(WeaponsModules.PLASMABLAST_UNIT) * MekaWeapons.general.mekaRifleBlastEnergyUsage.get();
+            }
         }
 
         IModule<AdvancedAttackAmplificationUnit> attackAmplificationUnit = container.getIfEnabled(WeaponsModules.ATTACKAMPLIFICATION_UNIT);
@@ -145,6 +155,7 @@ public class MekaWeaponsUtils {
             case ItemMekaBow ignored -> MekaWeapons.general.mekaBowBaseDamage;
             case ItemMekaTana ignored -> MekaWeapons.general.mekaTanaBaseDamage;
             case ItemMekaGun ignored -> MekaWeapons.general.mekaGunBaseDamage;
+            case ItemMekaRifle ignored -> MekaWeapons.general.mekaRifleBaseDamage;
             default -> null;
         };
 

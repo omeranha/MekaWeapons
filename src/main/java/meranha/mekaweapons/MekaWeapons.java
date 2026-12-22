@@ -69,6 +69,8 @@ public class MekaWeapons {
     public static final EntityTypeDeferredRegister ENTITY_TYPES = new EntityTypeDeferredRegister(MODID);
     public static final DeferredHolder<EntityType<?>, EntityType<MekaArrowEntity>> MEKA_ARROW = ENTITY_TYPES.register("meka_arrow", () -> EntityType.Builder.<MekaArrowEntity>of(MekaArrowEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20).build(MODID + ":meka_arrow"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<PlasmaShellEntity>> PLASMA_SHELL = ENTITY_TYPES.register("plasma_shell", () -> EntityType.Builder.<PlasmaShellEntity>of(PlasmaShellEntity::new, MobCategory.MISC).sized(0.4F, 0.4F).clientTrackingRange(4).updateInterval(10).build(MODID + ":plasma_shell"));
+
     public static final ContainerTypeDeferredRegister CONTAINER_TYPES = new ContainerTypeDeferredRegister(MODID);
     public static final ContainerTypeRegistryObject<MagnetizerContainer> MAGNETIZER_CONTAINER = CONTAINER_TYPES.register(WeaponsItems.MAGNETIZER, ItemMagnetizer.class, MagnetizerContainer::new);
     public static final ContainerTypeRegistryObject<EnchantmentInfuserContainer> ENCHANTMENT_INFUSER_CONTAINER = CONTAINER_TYPES.register(WeaponsItems.ENCHANTMENT_INFUSER, ItemEnchantmentInfuser.class, EnchantmentInfuserContainer::new);
@@ -126,18 +128,21 @@ public class MekaWeapons {
         final String ADD_MEKA_TANA_MODULES = "add_meka_tana_modules";
         final String ADD_MEKA_BOW_MODULES = "add_meka_bow_modules";
         final String ADD_MEKA_GUN_MODULES = "add_meka_gun_modules";
+        final String ADD_MEKA_RIFLE_MODULES = "add_meka_rifle_modules";
         final String ADD_MAGNETIZER_MODULE = "add_magnetizer_module";
         MekanismIMC.addModuleContainer((Holder<Item>)WeaponsItems.MEKA_TANA, ADD_MEKA_TANA_MODULES);
         MekanismIMC.addModuleContainer((Holder<Item>)WeaponsItems.MEKA_BOW, ADD_MEKA_BOW_MODULES);
         MekanismIMC.addModuleContainer((Holder<Item>)WeaponsItems.MEKA_GUN, ADD_MEKA_GUN_MODULES);
+        MekanismIMC.addModuleContainer((Holder<Item>)WeaponsItems.MEKA_RIFLE, ADD_MEKA_RIFLE_MODULES);
         MekanismIMC.addModuleContainer((Holder<Item>)WeaponsItems.MAGNETIZER, ADD_MAGNETIZER_MODULE);
         MekanismIMC.sendModuleIMC(ADD_MEKA_TANA_MODULES, MekanismModules.ENERGY_UNIT, WeaponsModules.ATTACKAMPLIFICATION_UNIT, MekanismModules.TELEPORTATION_UNIT, WeaponsModules.SWEEPING_UNIT, WeaponsModules.LOOTING_UNIT, WeaponsModules.FIREASPECT_UNIT, WeaponsModules.KNOCKBACK_UNIT, WeaponsModules.ENCHANTMENT_UNIT, MekanismModules.COLOR_MODULATION_UNIT);
         MekanismIMC.sendModuleIMC(ADD_MEKA_BOW_MODULES, MekanismModules.ENERGY_UNIT, WeaponsModules.ATTACKAMPLIFICATION_UNIT, WeaponsModules.AUTOFIRE_UNIT, WeaponsModules.ARROWENERGY_UNIT, WeaponsModules.DRAWSPEED_UNIT, WeaponsModules.GRAVITYDAMPENER_UNIT, WeaponsModules.LOOTING_UNIT, WeaponsModules.PUNCH_UNIT, WeaponsModules.CHEMICALARROW_UNIT, WeaponsModules.ENCHANTMENT_UNIT, MekanismModules.COLOR_MODULATION_UNIT);
         MekanismIMC.sendModuleIMC(ADD_MEKA_GUN_MODULES, MekanismModules.ENERGY_UNIT, WeaponsModules.ATTACKAMPLIFICATION_UNIT, WeaponsModules.LOOTING_UNIT, WeaponsModules.COOLING_UNIT, WeaponsModules.ENCHANTMENT_UNIT, MekanismModules.COLOR_MODULATION_UNIT);
+        MekanismIMC.sendModuleIMC(ADD_MEKA_RIFLE_MODULES, MekanismModules.ENERGY_UNIT, WeaponsModules.ATTACKAMPLIFICATION_UNIT, WeaponsModules.PLASMABLAST_UNIT, WeaponsModules.LOOTING_UNIT, WeaponsModules.ENCHANTMENT_UNIT, MekanismModules.COLOR_MODULATION_UNIT);
         MekanismIMC.sendModuleIMC(ADD_MAGNETIZER_MODULE, MekanismModules.COLOR_MODULATION_UNIT);
     }
 
-    // small trick to prevent players from using meka-bow and meka-gun to attack entities. This allows the tooltip to show attack damage without enabling actual damage.
+    // small trick to prevent players from using meka-bow, meka-gun and meka-rifle to attack entities. This allows the tooltip to show attack damage without enabling actual damage.
     private void disableWeaponsAttack(@NotNull AttackEntityEvent event) {
         Player player = event.getEntity();
         if (!(player.level() instanceof ServerLevel)) {
@@ -145,13 +150,14 @@ public class MekaWeapons {
         }
 
         var item = player.getItemInHand(InteractionHand.MAIN_HAND).getItem();
-        if (item instanceof ItemMekaBow || item instanceof ItemMekaGun) {
+        if (item instanceof ItemMekaBow || item instanceof ItemMekaGun || item instanceof ItemMekaRifle) {
             event.setCanceled(true);
         }
     }
 
     public void registerRenderers(@NotNull RegisterRenderers event) {
         event.registerEntityRenderer(MekaWeapons.MEKA_ARROW.get(), MekaArrowRenderer::new);
+        event.registerEntityRenderer(MekaWeapons.PLASMA_SHELL.get(), PlasmaShellRenderer::new);
     }
 
     @EventBusSubscriber(modid = MekaWeapons.MODID, value = Dist.CLIENT)

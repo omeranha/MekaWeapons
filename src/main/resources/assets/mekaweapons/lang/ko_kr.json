@@ -78,5 +78,8 @@
 	"module.mekaweapons.enchantments": "주입된 마법부여",
 	"description.mekaweapons.enchantment_unit": "마법부여 주입기로 마법이 부여된 책에서 주입한 마법부여를 최대 4개까지 담고 무기에 적용합니다.",
 	"message.mekaweapons.out_of_energy": "에너지가 부족합니다",
-	"item.mekaweapons.meka_rifle": "메카-라이플"
+	"item.mekaweapons.meka_rifle": "메카-라이플",
+	"entity.mekaweapons.plasma_shell": "플라즈마 포탄",
+	"module.mekaweapons.plasmablast_unit": "플라즈마 폭발 기구",
+	"description.mekaweapons.plasmablast_unit": "메카-라이플의 탄이 불타는 플라즈마 폭발을 일으킵니다. 기구를 추가할 때마다 폭발 범위가 넓어집니다."
 }

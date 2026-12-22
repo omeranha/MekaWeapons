@@ -66,6 +66,19 @@ public class WeaponsConfig extends BaseMekanismConfig {
     public final CachedIntValue mekaGunCooldownDelayTicks;
     public final CachedIntValue mekaGunFireInterval;
 
+    public final CachedIntValue mekaRifleBaseDamage;
+    public final CachedLongValue mekaRifleEnergyUsage;
+    public final CachedLongValue mekaRifleLootingEnergyUsage;
+    public final CachedLongValue mekaRifleBlastEnergyUsage;
+    public final CachedIntValue mekaRifleFireInterval;
+    public final CachedDoubleValue mekaRifleShellSpeed;
+    public final CachedDoubleValue mekaRifleBlastRadius;
+    public final CachedDoubleValue mekaRifleBlastRadiusPerUnit;
+    public final CachedIntValue mekaRifleBurnSeconds;
+    public final CachedLongValue mekaRifleBaseEnergyCapacity;
+    public final CachedLongValue mekaRifleBaseChargeRate;
+    public final CachedBooleanValue mekaRifleEnchantments;
+
     public final CachedBooleanValue mekaTanaEnchantments;
     public final CachedBooleanValue mekaBowEnchantments;
     public final CachedBooleanValue mekaGunEnchantments;
@@ -139,6 +152,21 @@ public class WeaponsConfig extends BaseMekanismConfig {
         mekaGunBaseEnergyCapacity = CachedLongValue.definePositive(this, builder, WeaponsConfigTranslations.MEKA_GUN_BASE_ENERGY_CAPACITY, "base_energy_capacity", 16_000_000);
         mekaGunBaseChargeRate = CachedLongValue.definePositive(this, builder, WeaponsConfigTranslations.MEKA_GUN_BASE_CHARGE_RATE, "base_charge_rate", 350_000);
         mekaGunEnchantments = CachedBooleanValue.wrap(this, WeaponsConfigTranslations.MEKA_GUN_ENCHANTMENTS.applyToBuilder(builder).define("enchantments", false));
+        builder.pop();
+
+        WeaponsConfigTranslations.MEKA_RIFLE.applyToBuilder(builder).push("meka_rifle");
+        mekaRifleBaseDamage = CachedIntValue.wrap(this, WeaponsConfigTranslations.MEKA_RIFLE_BASE_DAMAGE.applyToBuilder(builder).define("base_damage", 16));
+        mekaRifleEnergyUsage = CachedLongValue.definePositive(this, builder, WeaponsConfigTranslations.MEKA_RIFLE_ENERGY_USAGE, "energy_usage", 400_000);
+        mekaRifleLootingEnergyUsage = CachedLongValue.definePositive(this, builder, WeaponsConfigTranslations.MEKA_RIFLE_LOOTING_ENERGY_USAGE, "looting_energy_usage", 125_000);
+        mekaRifleBlastEnergyUsage = CachedLongValue.definePositive(this, builder, WeaponsConfigTranslations.MEKA_RIFLE_BLAST_ENERGY_USAGE, "blast_energy_usage", 150_000);
+        mekaRifleFireInterval = CachedIntValue.wrap(this, WeaponsConfigTranslations.MEKA_RIFLE_FIRE_INTERVAL.applyToBuilder(builder).defineInRange("fire_interval", 4, 1, 1_200));
+        mekaRifleShellSpeed = CachedDoubleValue.wrap(this, WeaponsConfigTranslations.MEKA_RIFLE_SHELL_SPEED.applyToBuilder(builder).defineInRange("shell_speed", 3.0, 0.5, 8.0));
+        mekaRifleBlastRadius = CachedDoubleValue.wrap(this, WeaponsConfigTranslations.MEKA_RIFLE_BLAST_RADIUS.applyToBuilder(builder).defineInRange("blast_radius", 3.0, 1.0, 16.0));
+        mekaRifleBlastRadiusPerUnit = CachedDoubleValue.wrap(this, WeaponsConfigTranslations.MEKA_RIFLE_BLAST_RADIUS_PER_UNIT.applyToBuilder(builder).defineInRange("blast_radius_per_extra_unit", 1.0, 0.0, 8.0));
+        mekaRifleBurnSeconds = CachedIntValue.wrap(this, WeaponsConfigTranslations.MEKA_RIFLE_BURN_SECONDS.applyToBuilder(builder).defineInRange("burn_seconds", 4, 0, 60));
+        mekaRifleBaseEnergyCapacity = CachedLongValue.definePositive(this, builder, WeaponsConfigTranslations.MEKA_RIFLE_BASE_ENERGY_CAPACITY, "base_energy_capacity", 16_000_000);
+        mekaRifleBaseChargeRate = CachedLongValue.definePositive(this, builder, WeaponsConfigTranslations.MEKA_RIFLE_BASE_CHARGE_RATE, "base_charge_rate", 350_000);
+        mekaRifleEnchantments = CachedBooleanValue.wrap(this, WeaponsConfigTranslations.MEKA_RIFLE_ENCHANTMENTS.applyToBuilder(builder).define("enchantments", false));
         builder.pop();
 
         this.configSpec = builder.build();

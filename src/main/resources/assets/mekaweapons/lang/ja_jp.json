@@ -78,5 +78,8 @@
 	"module.mekaweapons.enchantments": "注入されたエンチャント",
 	"description.mekaweapons.enchantment_unit": "エンチャント注入器を使って本から注入したエンチャントを最大4つまで保持し、武器に適用します。",
 	"message.mekaweapons.out_of_energy": "エネルギーが不足しています",
-	"item.mekaweapons.meka_rifle": "Meka-Rifle"
+	"item.mekaweapons.meka_rifle": "Meka-Rifle",
+	"entity.mekaweapons.plasma_shell": "プラズマ弾",
+	"module.mekaweapons.plasmablast_unit": "プラズマ爆発ユニット",
+	"description.mekaweapons.plasmablast_unit": "Meka-Rifleの弾が燃え盛るプラズマ爆発を起こすようになります。ユニットを追加するごとに爆発が広がります。"
 }
