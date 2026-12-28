@@ -62,6 +62,7 @@
 	"gui.mekaweapons.render_tana": "등에 메카-타나 표시 전환",
 	"gui.mekaweapons.render_bow": "등에 메카-보우 표시 전환",
 	"gui.mekaweapons.render_gun": "등에 메카-건 표시 전환",
+	"gui.mekaweapons.render_rifle": "등에 메카-라이플 표시 전환",
 	"item.mekaweapons.enchantment_infuser": "마법부여 주입기",
 	"tooltip.mekaweapons.infuser": "마법이 부여된 책의 마법부여를 무기에 설치된 마법부여 유닛으로 옮깁니다.",
 	"tooltip.mekaweapons.infuser_holding": "보관 중:",

@@ -56,6 +56,10 @@ public record PacketWeaponItemGuiInteract(ItemGuiInteraction interaction, Intera
 
         TOGGLE_MEKAGUN_RENDER((stack, player, extra) -> {
             stack.update(MekaWeapons.TOGGLE_RENDER_MEKAGUN.get(), true, val -> !val);
+        }),
+
+        TOGGLE_MEKARIFLE_RENDER((stack, player, extra) -> {
+            stack.update(MekaWeapons.TOGGLE_RENDER_MEKARIFLE.get(), true, val -> !val);
         });
 
         public static final IntFunction<ItemGuiInteraction> BY_ID = ByIdMap.continuous(ItemGuiInteraction::ordinal, values(), ByIdMap.OutOfBoundsStrategy.WRAP);

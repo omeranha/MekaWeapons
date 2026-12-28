@@ -62,6 +62,7 @@
 	"gui.mekaweapons.render_tana": "Отображать Meka-Тану на спине",
 	"gui.mekaweapons.render_bow": "Отображать Meka-Лук на спине",
 	"gui.mekaweapons.render_gun": "Отображать Meka-Пушку на спине",
+	"gui.mekaweapons.render_rifle": "Отображать Meka-Винтовку на спине",
 	"item.mekaweapons.enchantment_infuser": "Инфузор зачарований",
 	"tooltip.mekaweapons.infuser": "Переносит зачарования с зачарованной книги в модуль зачарования, установленный на оружии.",
 	"tooltip.mekaweapons.infuser_holding": "Внутри:",

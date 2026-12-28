@@ -31,7 +31,7 @@ public class GuiMagnetizer extends GuiMekanism<MagnetizerContainer> implements I
             return;
         }
 
-        int buttonsX = 61;
+        int buttonsX = 51;
         int buttonsY = 150;
         addRenderableWidget(new GuiDigitalSwitch(this, buttonsX, buttonsY, SILK,
                 () -> menu.getMagnetizerStack().getOrDefault(MekaWeapons.TOGGLE_RENDER_MEKATANA.get(), true),
@@ -58,6 +58,15 @@ public class GuiMagnetizer extends GuiMekanism<MagnetizerContainer> implements I
                     return true;
                 }, GuiDigitalSwitch.SwitchType.LOWER_ICON
         )).setTooltip(Tooltip.create(Component.translatable("gui.mekaweapons.render_gun")));
+
+        buttonsX += 20;
+        addRenderableWidget(new GuiDigitalSwitch(this, buttonsX, buttonsY, SILK,
+                () -> menu.getMagnetizerStack().getOrDefault(MekaWeapons.TOGGLE_RENDER_MEKARIFLE.get(), true),
+                (element, mouseX, mouseY) -> {
+                    PacketUtils.sendToServer(new PacketWeaponItemGuiInteract(PacketWeaponItemGuiInteract.ItemGuiInteraction.TOGGLE_MEKARIFLE_RENDER, menu.getHand()));
+                    return true;
+                }, GuiDigitalSwitch.SwitchType.LOWER_ICON
+        )).setTooltip(Tooltip.create(Component.translatable("gui.mekaweapons.render_rifle")));
     }
 
     @Override

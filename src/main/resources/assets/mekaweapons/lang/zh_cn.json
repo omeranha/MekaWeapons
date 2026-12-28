@@ -62,6 +62,7 @@
 	"gui.mekaweapons.render_tana": "切换背部显示Meka武士刀",
 	"gui.mekaweapons.render_bow": "切换背部显示Meka科技弓",
 	"gui.mekaweapons.render_gun": "切换背部显示Meka激光枪",
+	"gui.mekaweapons.render_rifle": "切换背部显示Meka步枪",
 	"item.mekaweapons.enchantment_infuser": "附魔注入器",
 	"tooltip.mekaweapons.infuser": "将附魔书上的附魔转移到武器上安装的附魔模块中。",
 	"tooltip.mekaweapons.infuser_holding": "持有:",

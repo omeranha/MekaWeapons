@@ -78,6 +78,7 @@
 	"gui.mekaweapons.render_tana": "Toggle Meka-Tana render on back",
 	"gui.mekaweapons.render_bow": "Toggle Meka-Bow render on back",
 	"gui.mekaweapons.render_gun": "Toggle Meka-Gun render on back",
+	"gui.mekaweapons.render_rifle": "Toggle Meka-Rifle render on back",
 	"message.mekaweapons.out_of_energy": "Not enough energy",
 	"item.mekaweapons.meka_rifle": "Meka-Rifle",
 	"entity.mekaweapons.plasma_shell": "Plasma Shell",

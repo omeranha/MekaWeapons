@@ -27,6 +27,7 @@ public class WeaponsRenderer implements ICurioRenderer {
     private static final Item MekaTana = WeaponsItems.MEKA_TANA.get();
     private static final Item MekaBow = WeaponsItems.MEKA_BOW.get();
     private static final Item MekaGun = WeaponsItems.MEKA_GUN.get();
+    private static final Item MekaRifle = WeaponsItems.MEKA_RIFLE.get();
 
     public <T extends LivingEntity, M extends EntityModel<T>> void render(ItemStack stack, @NotNull SlotContext slotContext, PoseStack ms, RenderLayerParent<T, M> renderLayerParent, MultiBufferSource buffer, int light, float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
         if (!(slotContext.entity() instanceof Player player)) {
@@ -45,6 +46,10 @@ public class WeaponsRenderer implements ICurioRenderer {
 
         if (stack.getOrDefault(MekaWeapons.TOGGLE_RENDER_MEKAGUN.get(), true)) {
             renderIfPresent(player, playerInventory, MekaGun, mekagun -> renderItem(mekagun, ms, buffer, player, 90, 0, 0, 0.15, 0.4, 0.7, 1.6F, 1.6F, 1.6F, light));
+        }
+
+        if (stack.getOrDefault(MekaWeapons.TOGGLE_RENDER_MEKARIFLE.get(), true)) {
+            renderIfPresent(player, playerInventory, MekaRifle, mekarifle -> renderItem(mekarifle, ms, buffer, player, 90, 0, 0, -0.20, 0.4, 0.2, 0.8F, 0.8F, 0.8F, light));
         }
     }
 
