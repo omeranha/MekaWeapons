@@ -1,12 +1,12 @@
 plugins {
     id 'java-library'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.107'
+    id 'net.neoforged.moddev' version '2.0.148'
     id 'idea'
 }
 
 tasks.named('wrapper', Wrapper).configure {
-    gradleVersion = '9.0.0'
+    gradleVersion = '9.9.0'
     distributionType = Wrapper.DistributionType.ALL
 }
 
@@ -17,23 +17,17 @@ repositories {
     mavenLocal()
     maven { url = "https://maven.theillusivec4.top/" }
     maven { url = "https://modmaven.dev/" }
-    maven { url = "https://maven.terraformersmc.com/" }
-    maven { url = "https://cursemaven.com" }
+    maven { url = "https://maven.blamejared.com/" }
 }
 
 base {
     archivesName = mod_id
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
     version = project.neo_version
-
-    parchment {
-        mappingsVersion = project.parchment_mappings_version
-        minecraftVersion = project.parchment_minecraft_version
-    }
 
     runs {
         client {
@@ -83,9 +77,8 @@ dependencies {
     implementation "mekanism:Mekanism:${minecraft_version}-${mekanism_version}"
     implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
 
-    runtimeOnly "dev.emi:emi-neoforge:${emi_version}+${minecraft_version}"
-    runtimeOnly "curse.maven:mmmmmmmmmmmm-225738:7943676"
-    runtimeOnly "curse.maven:selene-499980:7943878"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
