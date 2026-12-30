@@ -1,20 +1,28 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "mekaweapons:module_drawspeed_unit"
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "mekanism:module",
+    "components": {
+      "mekanism:module_type": "mekaweapons:drawspeed_unit",
+      "minecraft:rarity": "rare"
     }
-  ],
-  "type":"minecraft:crafting_shaped",
-  "result":{
-    "id":"mekaweapons:module_drawspeed_unit"
   },
-  "pattern":[ "sbs", "ama", "ppp" ],
-  "key":{
-    "m":{ "item": "mekanism:module_base" },
-    "p":{ "item":"mekanism:pellet_polonium" },
-    "b":{ "item":"minecraft:bow" },
-    "a":{ "item":"mekanism:alloy_reinforced" },
-    "s":{ "item":"mekanism:upgrade_speed" }
+  "pattern": [
+    "sbs",
+    "ama",
+    "ppp"
+  ],
+  "key": {
+    "m": "mekanism:module_base",
+    "p": "mekanism:pellet_polonium",
+    "b": "minecraft:bow",
+    "a": "mekanism:alloy_reinforced",
+    "s": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "mekanism:upgrade",
+      "components": {
+        "mekanism:upgrade_type": "mekanism:speed"
+      }
+    }
   }
 }

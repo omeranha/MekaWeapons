@@ -1,10 +1,17 @@
 package meranha.mekaweapons;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.function.IntFunction;
 import mekanism.api.IIncrementalEnum;
-import mekanism.api.annotations.NothingNullByDefault;
 import mekanism.api.chemical.IChemicalTank;
+import mekanism.api.gear.ICustomModule;
+import mekanism.api.gear.IModule;
+import mekanism.api.gear.IModuleContainer;
+import mekanism.api.gear.IModuleHelper;
 import mekanism.api.gear.ModuleData;
+import mekanism.api.math.MathUtils;
 import mekanism.api.radial.IRadialDataHelper;
 import mekanism.api.radial.mode.BasicRadialMode;
 import mekanism.api.radial.mode.IRadialMode;
@@ -12,301 +19,334 @@ import mekanism.api.text.EnumColor;
 import mekanism.api.text.IHasTextComponent;
 import mekanism.api.text.ILangEntry;
 import mekanism.api.text.TextComponentUtil;
-import mekanism.common.attachments.containers.ContainerType;
-import mekanism.common.util.MekanismUtils;
+import mekanism.common.capabilities.Capabilities;
+import mekanism.common.capabilities.proxy.AutomatedEnergyHandler;
+import mekanism.common.component.containers.type.ContainerType;
+import mekanism.common.config.MekanismConfig;
+import mekanism.common.config.value.CachedIntValue;
+import mekanism.common.config.value.CachedLongValue;
+import mekanism.common.lib.transaction.TransactionHelper;
+import mekanism.common.util.ItemAccessUtils;
 import meranha.mekaweapons.client.WeaponsLang;
+import meranha.mekaweapons.items.ItemMekaBow;
 import meranha.mekaweapons.items.ItemMekaGun;
 import meranha.mekaweapons.items.ItemMekaRifle;
+import meranha.mekaweapons.items.ItemMekaTana;
+import meranha.mekaweapons.items.modules.AdvancedAttackAmplificationUnit;
+import meranha.mekaweapons.items.modules.EnchantmentUnit;
 import meranha.mekaweapons.items.modules.WeaponsModules;
 import net.minecraft.core.Holder;
+import net.minecraft.core.TypedInstance;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.util.ByIdMap;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.neoforged.neoforge.common.TranslatableEnum;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
-import mekanism.api.energy.IEnergyContainer;
-import mekanism.api.gear.ICustomModule;
-import mekanism.api.gear.IModule;
-import mekanism.api.gear.IModuleContainer;
-import mekanism.api.gear.IModuleHelper;
-import mekanism.common.config.MekanismConfig;
-import mekanism.common.config.value.CachedIntValue;
-import mekanism.common.config.value.CachedLongValue;
-import mekanism.common.util.StorageUtils;
-import meranha.mekaweapons.items.ItemMekaBow;
-import meranha.mekaweapons.items.ItemMekaTana;
-import meranha.mekaweapons.items.modules.AdvancedAttackAmplificationUnit;
-import meranha.mekaweapons.items.modules.EnchantmentUnit;
-import net.minecraft.world.item.ItemStack;
-
-import java.util.Locale;
-import java.util.function.IntFunction;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+import org.jspecify.annotations.Nullable;
 
 public class MekaWeaponsUtils {
-    private static final long OUT_OF_ENERGY_DAMAGE = 20;
+	private static final long OUT_OF_ENERGY_DAMAGE = 20;
 
-    public static long getBaseEnergyUsage(@NotNull ItemStack stack) {
-        CachedLongValue energy = switch (stack.getItem()) {
-            case ItemMekaBow ignored -> MekaWeapons.general.mekaBowEnergyUsage;
-            case ItemMekaTana ignored -> MekaWeapons.general.mekaTanaEnergyUsage;
-            case ItemMekaGun ignored -> MekaWeapons.general.mekaGunEnergyUsage;
-            case ItemMekaRifle ignored -> MekaWeapons.general.mekaRifleEnergyUsage;
-            default -> null;
-        };
+	public static long getBaseEnergyUsage(ItemStack stack) {
+		CachedLongValue energy = switch (stack.getItem()) {
+			case ItemMekaBow ignored -> MekaWeapons.general.mekaBowEnergyUsage;
+			case ItemMekaTana ignored -> MekaWeapons.general.mekaTanaEnergyUsage;
+			case ItemMekaGun ignored -> MekaWeapons.general.mekaGunEnergyUsage;
+			case ItemMekaRifle ignored -> MekaWeapons.general.mekaRifleEnergyUsage;
+			default -> null;
+		};
 
-        return (energy != null) ? energy.get() : 0L;
-    }
+		return (energy != null) ? energy.get() : 0L;
+	}
 
-    public static long getEnergyNeeded(@Nullable ItemStack weaponStack) {
-        if (weaponStack == null) {
-            return -1;
-        }
+	public static long getEnergyNeeded(@Nullable ItemStack weaponStack) {
+		if (weaponStack == null) {
+			return -1;
+		}
 
-        long energy = getBaseEnergyUsage(weaponStack);
-        IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(weaponStack);
-        if (container == null) {
-            return energy;
-        }
+		long energy = getBaseEnergyUsage(weaponStack);
+		IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(weaponStack);
+		if (container == null) {
+			return energy;
+		}
 
-        if (weaponStack.getItem() instanceof ItemMekaBow) {
-            if (container.hasEnabled(WeaponsModules.ARROWENERGY_UNIT)) {
-                energy += MekaWeapons.general.mekaBowEnergyArrowUsage.get();
-            }
+		if (weaponStack.getItem() instanceof ItemMekaBow) {
+			if (container.hasEnabled(WeaponsModules.ARROWENERGY_UNIT)) {
+				energy += MekaWeapons.general.mekaBowEnergyArrowUsage.get();
+			}
 
-            if (container.hasEnabled(WeaponsModules.AUTOFIRE_UNIT)) {
-                energy += MekaWeapons.general.mekabowAutoFireEnergyUsage.get();
-            }
+			if (container.hasEnabled(WeaponsModules.AUTOFIRE_UNIT)) {
+				energy += MekaWeapons.general.mekabowAutoFireEnergyUsage.get();
+			}
 
-            if (container.hasEnabled(WeaponsModules.GRAVITYDAMPENER_UNIT)) {
-                energy += MekaWeapons.general.mekabowGravityDampenerUsage.get();
-            }
+			if (container.hasEnabled(WeaponsModules.GRAVITYDAMPENER_UNIT)) {
+				energy += MekaWeapons.general.mekabowGravityDampenerUsage.get();
+			}
 
-            if (container.hasEnabled(WeaponsModules.DRAWSPEED_UNIT)) {
-                energy += container.installedCount(WeaponsModules.DRAWSPEED_UNIT) * MekaWeapons.general.mekabowDrawSpeedUsage.get();
-            }
+			if (container.hasEnabled(WeaponsModules.DRAWSPEED_UNIT)) {
+				energy += container.installedCount(WeaponsModules.DRAWSPEED_UNIT) * MekaWeapons.general.mekabowDrawSpeedUsage.get();
+			}
 
-            if (container.hasEnabled(WeaponsModules.LOOTING_UNIT)) {
-                energy += MekaWeapons.general.mekaBowLootingEnergyUsage.get();
-            }
+			if (container.hasEnabled(WeaponsModules.LOOTING_UNIT)) {
+				energy += MekaWeapons.general.mekaBowLootingEnergyUsage.get();
+			}
 
-            if (container.hasEnabled(WeaponsModules.PUNCH_UNIT)) {
-                energy += MekaWeapons.general.mekaBowPunchEnergyUsage.get();
-            }
+			if (container.hasEnabled(WeaponsModules.PUNCH_UNIT)) {
+				energy += MekaWeapons.general.mekaBowPunchEnergyUsage.get();
+			}
 
-            if (container.hasEnabled(WeaponsModules.CHEMICALARROW_UNIT)) {
-                energy += MekaWeapons.general.chemicalArrowsEnergyUsage.get();
-            }
-        } else if (weaponStack.getItem() instanceof ItemMekaTana) {
-            if (container.hasEnabled(WeaponsModules.SWEEPING_UNIT)) {
-                energy += MekaWeapons.general.mekaTanaSweepingEnergyUsage.get();
-            }
+			if (container.hasEnabled(WeaponsModules.CHEMICALARROW_UNIT)) {
+				energy += MekaWeapons.general.chemicalArrowsEnergyUsage.get();
+			}
+		} else if (weaponStack.getItem() instanceof ItemMekaTana) {
+			if (container.hasEnabled(WeaponsModules.SWEEPING_UNIT)) {
+				energy += MekaWeapons.general.mekaTanaSweepingEnergyUsage.get();
+			}
 
-            if (container.hasEnabled(WeaponsModules.LOOTING_UNIT)) {
-                energy += MekaWeapons.general.mekaTanaLootingEnergyUsage.get();
-            }
+			if (container.hasEnabled(WeaponsModules.LOOTING_UNIT)) {
+				energy += MekaWeapons.general.mekaTanaLootingEnergyUsage.get();
+			}
 
-            if (container.hasEnabled(WeaponsModules.FIREASPECT_UNIT)) {
-                energy += MekaWeapons.general.mekaTanaFireAspectEnergyUsage.get();
-            }
+			if (container.hasEnabled(WeaponsModules.FIREASPECT_UNIT)) {
+				energy += MekaWeapons.general.mekaTanaFireAspectEnergyUsage.get();
+			}
 
-            if (container.hasEnabled(WeaponsModules.KNOCKBACK_UNIT)) {
-                energy += MekaWeapons.general.mekaTanaKnockbackEnergyUsage.get();
-            }
-        } else if (weaponStack.getItem() instanceof ItemMekaGun) {
-            if (container.hasEnabled(WeaponsModules.LOOTING_UNIT)) {
-                energy += MekaWeapons.general.mekaGunLootingEnergyUsage.get();
-            }
+			if (container.hasEnabled(WeaponsModules.KNOCKBACK_UNIT)) {
+				energy += MekaWeapons.general.mekaTanaKnockbackEnergyUsage.get();
+			}
+		} else if (weaponStack.getItem() instanceof ItemMekaGun) {
+			if (container.hasEnabled(WeaponsModules.LOOTING_UNIT)) {
+				energy += MekaWeapons.general.mekaGunLootingEnergyUsage.get();
+			}
 
-            if (container.hasEnabled(WeaponsModules.COOLING_UNIT)) {
-                energy += container.installedCount(WeaponsModules.COOLING_UNIT) * MekaWeapons.general.mekaGunCoolingEnergyUsage.get();
-            }
-        } else if (weaponStack.getItem() instanceof ItemMekaRifle) {
-            if (container.hasEnabled(WeaponsModules.LOOTING_UNIT)) {
-                energy += MekaWeapons.general.mekaRifleLootingEnergyUsage.get();
-            }
+			if (container.hasEnabled(WeaponsModules.COOLING_UNIT)) {
+				energy += container.installedCount(WeaponsModules.COOLING_UNIT) * MekaWeapons.general.mekaGunCoolingEnergyUsage.get();
+			}
+		} else if (weaponStack.getItem() instanceof ItemMekaRifle) {
+			if (container.hasEnabled(WeaponsModules.LOOTING_UNIT)) {
+				energy += MekaWeapons.general.mekaRifleLootingEnergyUsage.get();
+			}
 
-            if (container.hasEnabled(WeaponsModules.PLASMABLAST_UNIT)) {
-                energy += container.installedCount(WeaponsModules.PLASMABLAST_UNIT) * MekaWeapons.general.mekaRifleBlastEnergyUsage.get();
-            }
-        }
+			if (container.hasEnabled(WeaponsModules.PLASMABLAST_UNIT)) {
+				energy += container.installedCount(WeaponsModules.PLASMABLAST_UNIT) * MekaWeapons.general.mekaRifleBlastEnergyUsage.get();
+			}
+		}
 
-        IModule<AdvancedAttackAmplificationUnit> attackAmplificationUnit = container.getIfEnabled(WeaponsModules.ATTACKAMPLIFICATION_UNIT);
-        if (attackAmplificationUnit != null) {
-            energy *= Math.max(1, attackAmplificationUnit.getCustomInstance().attackDamage().ordinal());
-        }
-        return energy;
-    }
+		IModule<AdvancedAttackAmplificationUnit> attackAmplificationUnit = container.getIfEnabled(WeaponsModules.ATTACKAMPLIFICATION_UNIT);
+		if (attackAmplificationUnit != null) {
+			energy *= Math.max(1, attackAmplificationUnit.getCustomInstance().attackDamage().ordinal());
+		}
+		return energy;
+	}
 
-    public static int getBarCustomColor(@NotNull ItemStack stack) {
-        if (isEnergyInsufficient(stack)) {
-            return MekanismConfig.client.hudDangerColor.get();
-        }
+	public static int getBarCustomColor(ItemStack stack) {
+		if (isEnergyInsufficient(stack)) {
+			return MekanismConfig.client.hudDangerColor.get();
+		}
 
-        return MekanismConfig.client.energyColor.get();
-    }
+		return MekanismConfig.client.energyColor.get();
+	}
 
-    public static int getBaseDamage(@NotNull ItemStack stack) {
-        CachedIntValue damage = switch (stack.getItem()) {
-            case ItemMekaBow ignored -> MekaWeapons.general.mekaBowBaseDamage;
-            case ItemMekaTana ignored -> MekaWeapons.general.mekaTanaBaseDamage;
-            case ItemMekaGun ignored -> MekaWeapons.general.mekaGunBaseDamage;
-            case ItemMekaRifle ignored -> MekaWeapons.general.mekaRifleBaseDamage;
-            default -> null;
-        };
+	public static int getBaseDamage(TypedInstance<Item> instance) {
+		CachedIntValue damage = switch (instance.typeHolder().value()) {
+			case ItemMekaBow ignored -> MekaWeapons.general.mekaBowBaseDamage;
+			case ItemMekaTana ignored -> MekaWeapons.general.mekaTanaBaseDamage;
+			case ItemMekaGun ignored -> MekaWeapons.general.mekaGunBaseDamage;
+			case ItemMekaRifle ignored -> MekaWeapons.general.mekaRifleBaseDamage;
+			default -> null;
+		};
 
-        return (damage != null) ? damage.get() : 0;
-    }
+		return (damage != null) ? damage.get() : 0;
+	}
 
-    public static long getTotalDamage(@NotNull ItemStack weapon) {
-        if (isEnergyInsufficient(weapon)) {
-            return Math.min(OUT_OF_ENERGY_DAMAGE, getBaseDamage(weapon));
-        }
-        return getFullDamage(weapon);
-    }
+	public static long getTotalDamage(ItemStack weapon) {
+		if (isEnergyInsufficient(weapon)) {
+			return Math.min(OUT_OF_ENERGY_DAMAGE, getBaseDamage(weapon));
+		}
+		return getFullDamage(weapon);
+	}
 
-    public static long getFullDamage(@NotNull ItemStack weapon) {
-        long damage = getBaseDamage(weapon);
-        IModule<AdvancedAttackAmplificationUnit> attackAmplificationUnit = getEnabledModule(weapon, WeaponsModules.ATTACKAMPLIFICATION_UNIT);
-        if (attackAmplificationUnit != null) {
-            damage = attackAmplificationUnit.getCustomInstance().getCurrentMaxDamage(weapon);
-        }
-        return damage;
-    }
+	public static long getFullDamage(ItemStack weapon) {
+		long damage = getBaseDamage(weapon);
+		IModule<AdvancedAttackAmplificationUnit> attackAmplificationUnit = getEnabledModule(weapon, WeaponsModules.ATTACKAMPLIFICATION_UNIT);
+		if (attackAmplificationUnit != null) {
+			damage = attackAmplificationUnit.getCustomInstance().getCurrentMaxDamage(weapon);
+		}
+		return damage;
+	}
 
-    public static int getModuleAdditionalDamage(int baseDamage) {
-        return switch (MekaWeapons.general.moduleDamageMode.get()) {
-            case BASE_DAMAGE -> baseDamage;
-            case HALF_BASE_DAMAGE -> baseDamage / 2;
-            case CUSTOM -> MekaWeapons.general.moduleCustomDamage.get();
-        };
-    }
+	public static int getModuleAdditionalDamage(int baseDamage) {
+		return switch (MekaWeapons.general.moduleDamageMode.get()) {
+			case BASE_DAMAGE -> baseDamage;
+			case HALF_BASE_DAMAGE -> baseDamage / 2;
+			case CUSTOM -> MekaWeapons.general.moduleCustomDamage.get();
+		};
+	}
 
-    public static boolean isEnergyInsufficient(@Nullable IEnergyContainer energyContainer, long energyNeeded) {
-        return (energyContainer == null) || energyContainer.getEnergy() < energyNeeded;
-    }
+	@Nullable
+	public static EnergyHandler getEnergyHandler(ItemStack stack) {
+		if (stack.isEmpty()) {
+			return null;
+		}
+		return AutomatedEnergyHandler.manual(Capabilities.ENERGY.getCapability(ItemAccess.forStack(stack)));
+	}
 
-    public static boolean isEnergyInsufficient(@NotNull ItemStack weapon) {
-        return isEnergyInsufficient(StorageUtils.getEnergyContainer(weapon, 0), getEnergyNeeded(weapon));
-    }
+	public static long getStoredEnergy(ItemStack stack) {
+		if (stack.isEmpty()) {
+			return 0;
+		}
+		EnergyHandler handler = Capabilities.ENERGY.getCapability(ItemAccessUtils.sideEffectFreeAccess(stack, 1));
+		return handler == null ? 0 : handler.getAmountAsLong();
+	}
 
-    @Nullable
-    public static <MODULE extends ICustomModule<MODULE>> IModule<MODULE> getEnabledModule(ItemStack stack, DeferredHolder<ModuleData<?>, ModuleData<MODULE>> type) {
-        return IModuleHelper.INSTANCE.getIfEnabled(stack, type);
-    }
+	public static boolean isEnergyInsufficient(ItemStack weapon) {
+		return getStoredEnergy(weapon) < getEnergyNeeded(weapon);
+	}
 
-    public static boolean isModuleEnabled(ItemStack stack, Holder<ModuleData<?>> type) {
-        return IModuleHelper.INSTANCE.isEnabled(stack, type);
-    }
+	public static void useEnergy(ItemStack weapon, long amount) {
+		EnergyHandler handler = getEnergyHandler(weapon);
+		if (handler == null || amount <= 0) {
+			return;
+		}
 
-    public static boolean isModuleInstalled(ItemStack stack, Holder<ModuleData<?>> type) {
-        IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(stack);
-        return container != null && container.has(type);
-    }
+		try (Transaction transaction = TransactionHelper.openTransactionSafe()) {
+			handler.extract(MathUtils.clampToInt(amount), transaction);
+			transaction.commit();
+		}
+	}
 
-    /**
-     * Amount of copies of the given module installed on the stack, or 0 when the module is missing or disabled.
-     */
-    public static int getEnabledModuleCount(ItemStack stack, Holder<ModuleData<?>> type) {
-        IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(stack);
-        return (container != null && container.hasEnabled(type)) ? container.installedCount(type) : 0;
-    }
+	@Nullable
+	public static <MODULE extends ICustomModule<MODULE>> IModule<MODULE> getEnabledModule(ItemStack stack, DeferredHolder<ModuleData<?>, ModuleData<MODULE>> type) {
+		return IModuleHelper.INSTANCE.getIfEnabled(stack, type);
+	}
 
-    @Nullable
-    public static IChemicalTank getChemicalTank(ItemStack stack) {
-        if (ContainerType.CHEMICAL.getContainerCount(stack) == 0) {
-            return null;
-        }
-        return ContainerType.CHEMICAL.createContainer(stack, 0);
-    }
+	public static boolean isModuleEnabled(ItemStack stack, Holder<ModuleData<?>> type) {
+		return IModuleHelper.INSTANCE.isEnabled(stack, type);
+	}
 
-    /**
-     * Merges the enchantments the installed modules provide into the ones already on the stack. Without this the
-     * enchantment based modules, such as the Looting Unit, are stored but never applied.
-     */
-    public static ItemEnchantments mergeModuleEnchantments(ItemStack stack, ItemEnchantments enchantments) {
-        IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(stack);
-        if (container == null) {
-            return enchantments;
-        }
+	public static boolean isModuleInstalled(ItemStack stack, Holder<ModuleData<?>> type) {
+		IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(stack);
+		return container != null && container.has(type);
+	}
 
-        ItemEnchantments moduleBased = container.moduleBasedEnchantments();
-        ItemEnchantments infused = EnchantmentUnit.getInfused(stack);
-        if (moduleBased.isEmpty() && infused.isEmpty()) {
-            return enchantments;
-        }
+	public static int getEnabledModuleCount(ItemStack stack, Holder<ModuleData<?>> type) {
+		IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(stack);
+		return (container != null && container.hasEnabled(type)) ? container.installedCount(type) : 0;
+	}
 
-        ItemEnchantments.Mutable merged = new ItemEnchantments.Mutable(enchantments);
-        for (Object2IntMap.Entry<Holder<Enchantment>> entry : moduleBased.entrySet()) {
-            merged.upgrade(entry.getKey(), entry.getIntValue());
-        }
-        for (Object2IntMap.Entry<Holder<Enchantment>> entry : infused.entrySet()) {
-            merged.upgrade(entry.getKey(), entry.getIntValue());
-        }
-        return merged.toImmutable();
-    }
+	@Nullable
+	public static IChemicalTank getChemicalTank(ItemStack stack) {
+		if (stack.isEmpty() || ContainerType.CHEMICAL.getContainerCount(stack.getItem()) == 0) {
+			return null;
+		}
+		return ContainerType.CHEMICAL.createContainer(ItemAccess.forStack(stack), 0);
+	}
 
-    @NothingNullByDefault
-    public enum ToggleableModule implements IIncrementalEnum<ToggleableModule>, IHasTextComponent, TranslatableEnum, IRadialMode, StringRepresentable {
-        OFF(WeaponsLang.RADIAL_TOGGLE_OFF, EnumColor.WHITE, "off"),
-        ON(WeaponsLang.RADIAL_TOGGLE_ON, EnumColor.BRIGHT_GREEN, "on");
+	public static <ITEM extends TypedInstance<Item> & DataComponentGetter> int getModuleEnchantmentLevel(ITEM instance, Holder<Enchantment> enchantment) {
+		IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(instance);
+		if (container == null) {
+			return 0;
+		}
+		return Math.max(container.getModuleEnchantmentLevel(enchantment), EnchantmentUnit.getInfused(instance).getLevel(enchantment));
+	}
 
-        private final String serializedName;
-        private final ResourceLocation icon;
-        private final Component label;
-        private final EnumColor color;
-        private final Component sliceNamePreCalc;
-        public static final IntFunction<ToggleableModule> BY_ID = ByIdMap.continuous(ToggleableModule::ordinal, values(), ByIdMap.OutOfBoundsStrategy.WRAP);
-        public static final IRadialDataHelper.BooleanRadialModes RADIAL_MODES = new IRadialDataHelper.BooleanRadialModes(
-                new BasicRadialMode(WeaponsLang.RADIAL_TOGGLE_OFF, ToggleableModule.OFF.icon(), EnumColor.RED),
-                new BasicRadialMode(WeaponsLang.RADIAL_TOGGLE_ON, ToggleableModule.ON.icon(), EnumColor.BRIGHT_GREEN)
-        );
+	/**
+	 * Merges the enchantments the installed modules provide into the ones already on the stack. Without this the
+	 * enchantment based modules, such as the Looting Unit, are stored but never applied.
+	 */
+	public static ItemEnchantments mergeModuleEnchantments(ItemStack stack, ItemEnchantments enchantments) {
+		IModuleContainer container = IModuleHelper.INSTANCE.getModuleContainer(stack);
+		if (container == null) {
+			return enchantments;
+		}
 
-        ToggleableModule(ILangEntry langEntry, EnumColor color, String texture) {
-            this.serializedName = name().toLowerCase(Locale.ROOT);
-            this.color = color;
-            this.icon = MekaWeapons.getResource(MekanismUtils.ResourceType.GUI_RADIAL, texture + ".png");
-            this.label = TextComponentUtil.getString(Integer.toString(this.ordinal()));
-            this.sliceNamePreCalc = langEntry.translateColored(color);
-        }
+		ItemEnchantments moduleBased = container.moduleBasedEnchantments();
+		ItemEnchantments infused = EnchantmentUnit.getInfused(stack);
+		if (moduleBased.isEmpty() && infused.isEmpty()) {
+			return enchantments;
+		}
 
-        @Override
-        public ToggleableModule byIndex(int index) {
-            return BY_ID.apply(index);
-        }
+		ItemEnchantments.Mutable merged = new ItemEnchantments.Mutable(enchantments);
+		for (Object2IntMap.Entry<Holder<Enchantment>> entry : moduleBased.entrySet()) {
+			merged.upgrade(entry.getKey(), entry.getIntValue());
+		}
+		for (Object2IntMap.Entry<Holder<Enchantment>> entry : infused.entrySet()) {
+			merged.upgrade(entry.getKey(), entry.getIntValue());
+		}
+		return merged.toImmutable();
+	}
 
-        @Override
-        public Component getTextComponent() {
-            return label;
-        }
+	public enum ToggleableModule implements IIncrementalEnum<ToggleableModule>, IHasTextComponent, TranslatableEnum, IRadialMode, StringRepresentable {
+		OFF(WeaponsLang.RADIAL_TOGGLE_OFF, EnumColor.WHITE, "off"),
+		ON(WeaponsLang.RADIAL_TOGGLE_ON, EnumColor.BRIGHT_GREEN, "on");
 
-        @Override
-        public Component getTranslatedName() {
-            return sliceName();
-        }
+		private final String serializedName;
+		private final Identifier icon;
+		private final Component label;
+		private final EnumColor color;
+		private final Component sliceNamePreCalc;
+		public static final List<ToggleableModule> VALUES = List.of(values());
+		public static final IntFunction<ToggleableModule> BY_ID = ByIdMap.continuous(ToggleableModule::ordinal, values(), ByIdMap.OutOfBoundsStrategy.WRAP);
+		public static final IRadialDataHelper.BooleanRadialModes RADIAL_MODES = new IRadialDataHelper.BooleanRadialModes(
+				new BasicRadialMode(WeaponsLang.RADIAL_TOGGLE_OFF, ToggleableModule.OFF.icon(), EnumColor.RED),
+				new BasicRadialMode(WeaponsLang.RADIAL_TOGGLE_ON, ToggleableModule.ON.icon(), EnumColor.BRIGHT_GREEN)
+		);
 
-        @Override
-        public Component sliceName() {
-            return sliceNamePreCalc;
-        }
+		ToggleableModule(ILangEntry langEntry, EnumColor color, String texture) {
+			this.serializedName = name().toLowerCase(Locale.ROOT);
+			this.color = color;
+			this.icon = MekaWeapons.rl("radial/" + texture);
+			this.label = TextComponentUtil.getString(Integer.toString(this.ordinal()));
+			this.sliceNamePreCalc = langEntry.translateColored(color);
+		}
 
-        @Override
-        public ResourceLocation icon() {
-            return icon;
-        }
+		@Override
+		public int valueCount() {
+			return VALUES.size();
+		}
 
-        @Override
-        public EnumColor color() {
-            return color;
-        }
+		@Override
+		public ToggleableModule byIndex(int index) {
+			return BY_ID.apply(index);
+		}
 
-        @Override
-        public String getSerializedName() {
-            return serializedName;
-        }
-    }
+		@Override
+		public Component getTextComponent() {
+			return label;
+		}
+
+		@Override
+		public Component getTranslatedName() {
+			return sliceName();
+		}
+
+		@Override
+		public Component sliceName() {
+			return sliceNamePreCalc;
+		}
+
+		@Override
+		public Identifier icon() {
+			return icon;
+		}
+
+		@Override
+		public EnumColor color() {
+			return color;
+		}
+
+		@Override
+		public String getSerializedName() {
+			return serializedName;
+		}
+	}
 }

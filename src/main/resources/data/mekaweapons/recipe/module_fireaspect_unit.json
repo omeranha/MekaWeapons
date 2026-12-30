@@ -1,19 +1,21 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "mekaweapons:module_fireaspect_unit"
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "mekanism:module",
+    "components": {
+      "mekanism:module_type": "mekaweapons:fireaspect_unit",
+      "minecraft:rarity": "uncommon"
     }
-  ],
-  "type":"minecraft:crafting_shaped",
-  "result":{
-    "id":"mekaweapons:module_fireaspect_unit"
   },
-  "pattern":[ "ibi", "imi", "hhh" ],
-  "key":{
-    "m":{ "item": "mekanism:module_base" },
-    "i":{ "item": "mekanism:alloy_infused" },
-    "b":{ "item": "minecraft:blaze_rod" },
-    "h":{ "item": "mekanism:hdpe_sheet" }
+  "pattern": [
+    "ibi",
+    "imi",
+    "hhh"
+  ],
+  "key": {
+    "m": "mekanism:module_base",
+    "i": "mekanism:alloy_infused",
+    "b": "minecraft:blaze_rod",
+    "h": "mekanism:hdpe_sheet"
   }
 }

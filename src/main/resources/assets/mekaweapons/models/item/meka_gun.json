@@ -6,7 +6,8 @@
 		"5": "mekaweapons:item/meka_tana/part",
 		"6": "mekaweapons:item/meka_tana/base",
 		"8": "mekaweapons:item/meka_bow/bow_darkgray",
-		"glow_base": "mekaweapons:item/meka_tana/base_glow"
+		"glow_base": "mekaweapons:item/meka_tana/base_glow",
+		"particle": "mekaweapons:item/meka_tana/base"
 	},
 	"elements": [
 		{

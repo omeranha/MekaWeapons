@@ -1,19 +1,21 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "mekaweapons:module_knockback_unit"
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "mekanism:module",
+    "components": {
+      "mekanism:module_type": "mekaweapons:knockback_unit",
+      "minecraft:rarity": "uncommon"
     }
-  ],
-  "type":"minecraft:crafting_shaped",
-  "result":{
-    "id":"mekaweapons:module_knockback_unit"
   },
-  "pattern":[ "isi", "imi", "hhh" ],
-  "key":{
-    "m":{ "item": "mekanism:module_base" },
-    "i":{ "item": "mekanism:alloy_infused" },
-    "s":{ "item": "minecraft:piston" },
-    "h":{ "item": "mekanism:hdpe_sheet" }
+  "pattern": [
+    "isi",
+    "imi",
+    "hhh"
+  ],
+  "key": {
+    "m": "mekanism:module_base",
+    "i": "mekanism:alloy_infused",
+    "s": "minecraft:piston",
+    "h": "mekanism:hdpe_sheet"
   }
 }

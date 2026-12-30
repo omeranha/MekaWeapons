@@ -1,20 +1,18 @@
 {
-	"neoforge:conditions": [
-		{
-			"type": "neoforge:item_exists",
-			"item": "mekaweapons:meka_rifle"
-		}
-	],
-	"type": "minecraft:crafting_shaped",
-	"result": {
-		"id": "mekaweapons:meka_rifle"
-	},
-	"pattern": [ "fff", "lcl", "pbp" ],
-	"key": {
-		"f": { "item": "mekaweapons:fiber_optic_glass" },
-		"l": { "item": "mekanism:laser" },
-		"c": { "tag": "c:circuits/ultimate" },
-		"p": { "item": "mekanism:pellet_plutonium" },
-		"b": { "item": "mekanism:basic_induction_cell" }
-	}
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "mekaweapons:meka_rifle"
+  },
+  "pattern": [
+    "fff",
+    "lcl",
+    "pbp"
+  ],
+  "key": {
+    "f": "mekaweapons:fiber_optic_glass",
+    "l": "mekanism:laser",
+    "c": "#c:circuits/ultimate",
+    "p": "mekanism:pellet_plutonium",
+    "b": "mekanism:basic_induction_cell"
+  }
 }

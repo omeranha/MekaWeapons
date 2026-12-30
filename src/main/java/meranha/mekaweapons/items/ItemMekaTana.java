@@ -2,25 +2,10 @@ package meranha.mekaweapons.items;
 
 import static meranha.mekaweapons.MekaWeaponsUtils.*;
 
-import java.util.List;
-import java.util.Objects;
-
-import meranha.mekaweapons.items.modules.WeaponsModules;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.ItemAbility;
-import org.jetbrains.annotations.NotNull;
-
-import mekanism.api.Action;
-import mekanism.api.AutomationType;
-import mekanism.api.energy.IEnergyContainer;
 import mekanism.api.event.MekanismTeleportEvent;
 import mekanism.api.gear.IModule;
 import mekanism.api.gear.IModuleHelper;
-import mekanism.api.math.MathUtils;
 import mekanism.api.text.EnumColor;
-import mekanism.client.key.MekKeyHandler;
-import mekanism.client.key.MekanismKeyHandler;
-import mekanism.common.MekanismLang;
 import mekanism.common.content.gear.IRadialModuleContainerItem;
 import mekanism.common.content.gear.ModuleHelper;
 import mekanism.common.content.gear.mekatool.ModuleTeleportationUnit;
@@ -28,18 +13,21 @@ import mekanism.common.item.ItemEnergized;
 import mekanism.common.network.PacketUtils;
 import mekanism.common.network.to_client.PacketPortalFX;
 import mekanism.common.registries.MekanismModules;
+import mekanism.common.util.ItemAccessUtils;
 import mekanism.common.util.MekanismUtils;
-import mekanism.common.util.StorageUtils;
 import meranha.mekaweapons.MekaWeapons;
 import meranha.mekaweapons.client.WeaponsLang;
+import meranha.mekaweapons.items.modules.WeaponsModules;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
@@ -48,153 +36,141 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.Weapon;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 
 public class ItemMekaTana extends ItemEnergized implements IRadialModuleContainerItem {
-    private static final ResourceLocation RADIAL_ID = MekaWeapons.rl("meka_tana");
+	private static final Identifier RADIAL_ID = MekaWeapons.rl("meka_tana");
 
-    public ItemMekaTana(@NotNull Properties properties) {
-        super(IModuleHelper.INSTANCE.applyModuleContainerProperties(properties.rarity(Rarity.EPIC).setNoRepair().stacksTo(1)));
-    }
+	public ItemMekaTana(Properties properties) {
+		super(IModuleHelper.INSTANCE.applyModuleContainerProperties(properties.rarity(Rarity.EPIC).fireResistant().stacksTo(1).enchantable(1).component(DataComponents.WEAPON, new Weapon(0))));
+	}
 
-    @Override
-    public void onDestroyed(@NotNull ItemEntity item, @NotNull DamageSource damageSource) {
-        ModuleHelper.INSTANCE.dropModuleContainerContents(item, damageSource);
-    }
+	@Override
+	public void onDestroyed(ItemEntity item, DamageSource damageSource) {
+		ModuleHelper.INSTANCE.dropModuleContainerContents(item, damageSource);
+	}
 
-    @Override
-    public void appendHoverText(@NotNull ItemStack stack, @NotNull Item.TooltipContext context, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
-        if (MekKeyHandler.isKeyPressed(MekanismKeyHandler.detailsKey)) {
-            addModuleDetails(stack, tooltip);
-            return;
-        }
+	@Override
+	public boolean canPerformAction(ItemInstance instance, ItemAbility itemAbility) {
+		if (IModuleHelper.INSTANCE.isEnabled(instance, WeaponsModules.SWEEPING_UNIT)) {
+			return itemAbility == ItemAbilities.SWORD_SWEEP;
+		}
+		return false;
+	}
 
-        StorageUtils.addStoredEnergy(stack, tooltip, true);
-        tooltip.add(MekanismLang.HOLD_FOR_MODULES.translateColored(EnumColor.GRAY, EnumColor.INDIGO, MekanismKeyHandler.detailsKey.getTranslatedKeyMessage()));
-    }
+	@Override
+	public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+		if (attacker instanceof Player player && !player.isCreative()) {
+			useEnergy(stack, getEnergyNeeded(stack));
+		}
+	}
 
-    @Override
-    public boolean canPerformAction(@NotNull ItemStack stack, @NotNull ItemAbility itemAbility) {
-        if (isModuleEnabled(stack, WeaponsModules.SWEEPING_UNIT)) {
-            return ItemAbilities.DEFAULT_SWORD_ACTIONS.contains(itemAbility);
-        }
-        return false;
-    }
+	@Override
+	public void adjustAttributes(ItemAttributeModifierEvent event) {
+		long totalDamage = getTotalDamage(event.getItemStack());
+		event.replaceModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, totalDamage, Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+		event.replaceModifier(Attributes.SWEEPING_DAMAGE_RATIO, new AttributeModifier(Attributes.SWEEPING_DAMAGE_RATIO.unwrapKey().orElseThrow().identifier(), (double) totalDamage / 2, Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+		event.replaceModifier(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, MekaWeapons.general.mekaTanaAttackSpeed.get(), Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+		IRadialModuleContainerItem.super.adjustAttributes(event);
+	}
 
-    @Override
-    public boolean hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
-        if(attacker instanceof Player player && !player.isCreative()) {
-            long energyNeeded = getEnergyNeeded(stack);
-            IEnergyContainer energyContainer = StorageUtils.getEnergyContainer(stack, 0);
-            if(energyContainer != null) {
-                energyContainer.extract(energyNeeded, Action.EXECUTE, AutomationType.MANUAL);
-            }
-        }
-        return true;
-    }
+	@Override
+	public InteractionResult use(Level world, Player player, InteractionHand hand) {
+		if (world.isClientSide()) {
+			return InteractionResult.PASS;
+		}
 
-    @Override
-    public void adjustAttributes(@NotNull ItemAttributeModifierEvent event) {
-        long totalDamage = getTotalDamage(event.getItemStack());
-        event.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, totalDamage, Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
-        event.addModifier(Attributes.SWEEPING_DAMAGE_RATIO, new AttributeModifier(Objects.requireNonNull(Attributes.SWEEPING_DAMAGE_RATIO.getKey()).location(), (double) totalDamage / 2, Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
-        event.addModifier(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, MekaWeapons.general.mekaTanaAttackSpeed.get(), Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
-        IRadialModuleContainerItem.super.adjustAttributes(event);
-    }
+		ItemStack stack = player.getItemInHand(hand);
+		IModule<ModuleTeleportationUnit> module = getEnabledModule(stack, MekanismModules.TELEPORTATION_UNIT);
+		if (module == null || !(player.pick(MekaWeapons.general.mekaTanaMaxTeleportReach.get(), 1, false) instanceof BlockHitResult result)) {
+			return InteractionResult.PASS;
+		} else if (module.getCustomInstance().requiresBlockTarget() && result.getType() == HitResult.Type.MISS) {
+			return InteractionResult.PASS;
+		}
 
-    @NotNull
-    @Override
-    public InteractionResultHolder<ItemStack> use(@NotNull Level world, @NotNull Player player, @NotNull InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (world.isClientSide()) {
-            return InteractionResultHolder.pass(stack);
-        }
+		BlockPos pos = result.getBlockPos();
+		double distance = player.distanceToSqr(pos.getX(), pos.getY(), pos.getZ());
+		BlockState state1 = world.getBlockState(pos.above());
+		BlockState state2 = world.getBlockState(pos.above(2));
+		if (!((state1.isAir() || MekanismUtils.isLiquidBlock(state1.getBlock())) && (state2.isAir() || MekanismUtils.isLiquidBlock(state2.getBlock()))) || distance < 5) {
+			return InteractionResult.PASS;
+		}
 
-        IModule<ModuleTeleportationUnit> module = getEnabledModule(stack, MekanismModules.TELEPORTATION_UNIT);
-        BlockHitResult result = MekanismUtils.rayTrace(player, MekaWeapons.general.mekaTanaMaxTeleportReach.get());
-        if (module == null || module.getCustomInstance().requiresBlockTarget() && result.getType() == HitResult.Type.MISS) {
-            return InteractionResultHolder.pass(stack);
-        }
+		long energyNeeded = (long) Math.ceil(MekaWeapons.general.mekaTanaTeleportUsage.get() * (distance / 10D));
+		if (getStoredEnergy(stack) < energyNeeded) {
+			player.sendOverlayMessage(WeaponsLang.OUT_OF_ENERGY.translateColored(EnumColor.RED));
+			return InteractionResult.FAIL;
+		}
 
-        BlockPos pos = result.getBlockPos();
-        double distance = player.distanceToSqr(pos.getX(), pos.getY(), pos.getZ());
-        BlockState state1 = world.getBlockState(pos.above());
-        BlockState state2 = world.getBlockState(pos.above(2));
-        if (!((state1.isAir() || MekanismUtils.isLiquidBlock(state1.getBlock())) && (state2.isAir() || MekanismUtils.isLiquidBlock(state2.getBlock()))) || distance < 5) {
-            return InteractionResultHolder.pass(stack);
-        }
+		double targetX = pos.getX() + 0.5;
+		double targetY = pos.getY() + 1.5;
+		double targetZ = pos.getZ() + 0.5;
 
-        IEnergyContainer energyContainer = StorageUtils.getEnergyContainer(stack, 0);
-        long energyNeeded = MathUtils.ceilToLong(MekaWeapons.general.mekaTanaTeleportUsage.get() * (distance / 10D));
-        if (energyContainer == null || energyContainer.getEnergy() < energyNeeded) {
-            player.displayClientMessage(WeaponsLang.OUT_OF_ENERGY.translateColored(EnumColor.RED), true);
-            return InteractionResultHolder.fail(stack);
-        }
+		ItemAccess itemAccess = ItemAccessUtils.playerHandAccess(player, hand);
+		MekanismTeleportEvent.MekaTool event = new MekanismTeleportEvent.MekaTool(player, (ServerLevel) world, targetX, targetY, targetZ, itemAccess, result);
+		if (NeoForge.EVENT_BUS.post(event).isCanceled()) {
+			return InteractionResult.FAIL;
+		}
 
-        final double targetX = pos.getX() + 0.5;
-        final double targetY = pos.getY() + 1.5;
-        final double targetZ = pos.getZ() + 0.5;
+		useEnergy(stack, energyNeeded);
+		if (player.isPassenger()) {
+			player.dismountTo(targetX, targetY, targetZ);
+		} else {
+			player.teleportTo(targetX, targetY, targetZ);
+		}
 
-        MekanismTeleportEvent.MekaTool event = new MekanismTeleportEvent.MekaTool(player, targetX, targetY, targetZ, stack, result);
-        if (NeoForge.EVENT_BUS.post(event).isCanceled()) {
-            return InteractionResultHolder.fail(stack);
-        }
+		player.resetFallDistance();
+		PacketUtils.sendToAllTracking(new PacketPortalFX(pos.above()), world, pos);
+		world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_TELEPORT, SoundSource.PLAYERS);
+		return InteractionResult.SUCCESS_SERVER;
+	}
 
-        energyContainer.extract(energyNeeded, Action.EXECUTE, AutomationType.MANUAL);
-        if (player.isPassenger()) {
-            player.dismountTo(targetX, targetY, targetZ);
-        } else {
-            player.teleportTo(targetX, targetY, targetZ);
-        }
+	@Override
+	public int getEnchantmentLevel(ItemInstance instance, Holder<Enchantment> enchantment) {
+		return Math.max(getModuleEnchantmentLevel(instance, enchantment), super.getEnchantmentLevel(instance, enchantment));
+	}
 
-        player.resetFallDistance();
-        PacketUtils.sendToAllTracking(new PacketPortalFX(pos.above()), world, pos);
-        world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_TELEPORT, SoundSource.PLAYERS);
-        return InteractionResultHolder.success(stack);
-    }
+	@Override
+	public ItemEnchantments getAllEnchantments(ItemStack stack, HolderLookup.RegistryLookup<Enchantment> lookup) {
+		return mergeModuleEnchantments(stack, super.getAllEnchantments(stack, lookup));
+	}
 
-    @Override
-    public @NotNull ItemEnchantments getAllEnchantments(@NotNull ItemStack stack, @NotNull HolderLookup.RegistryLookup<Enchantment> lookup) {
-        return mergeModuleEnchantments(stack, super.getAllEnchantments(stack, lookup));
-    }
+	@Override
+	public int getBarColor(ItemStack stack) {
+		return getBarCustomColor(stack);
+	}
 
-    @Override
-    public boolean isBarVisible(@NotNull ItemStack stack) {
-        return true;
-    }
+	@Override
+	public boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+		return MekaWeapons.general.mekaTanaEnchantments.get() && super.supportsEnchantment(stack, enchantment);
+	}
 
-    @Override
-    public int getBarColor(@NotNull ItemStack stack) {
-        return getBarCustomColor(stack);
-    }
+	@Override
+	public boolean isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
+		return MekaWeapons.general.mekaTanaEnchantments.get() && super.isPrimaryItemFor(stack, enchantment);
+	}
 
-    @Override
-    public boolean isEnchantable(@NotNull ItemStack stack) {
-        return MekaWeapons.general.mekaTanaEnchantments.get();
-    }
+	@Override
+	public boolean isFoil(ItemStack stack) {
+		return false;
+	}
 
-    @Override
-    public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-        return MekaWeapons.general.mekaTanaEnchantments.get();
-    }
-
-    @Override
-    public boolean isFoil(@NotNull ItemStack stack) {
-        return false;
-    }
-
-    public ResourceLocation getRadialIdentifier() {
-        return RADIAL_ID;
-    }
+	@Override
+	public Identifier getRadialIdentifier() {
+		return RADIAL_ID;
+	}
 }

@@ -1,20 +1,18 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "mekaweapons:meka_bow"
-    }
-  ],
-  "type":"minecraft:crafting_shaped",
-  "result":{
-    "id":"mekaweapons:meka_bow"
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "mekaweapons:meka_bow"
   },
-  "pattern":[ "pbp", "heh", "sss" ],
-  "key":{
-    "s":{ "item":"mekaweapons:bow_limb" },
-    "h":{ "item":"mekanism:hdpe_sheet" },
-    "p":{ "item":"mekanism:pellet_plutonium" },
-    "e":{ "item":"mekanism:basic_induction_cell" },
-    "b":{ "item":"mekaweapons:bow_riser" }
+  "pattern": [
+    "pbp",
+    "heh",
+    "sss"
+  ],
+  "key": {
+    "s": "mekaweapons:bow_limb",
+    "h": "mekanism:hdpe_sheet",
+    "p": "mekanism:pellet_plutonium",
+    "e": "mekanism:basic_induction_cell",
+    "b": "mekaweapons:bow_riser"
   }
 }

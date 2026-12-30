@@ -1,20 +1,22 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "mekaweapons:module_chemicalarrow_unit"
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "mekanism:module",
+    "components": {
+      "mekanism:module_type": "mekaweapons:chemicalarrow_unit",
+      "minecraft:rarity": "epic"
     }
-  ],
-  "type":"minecraft:crafting_shaped",
-  "result":{
-    "id":"mekaweapons:module_chemicalarrow_unit"
   },
-  "pattern":[ "ata", "cmc", "ppp" ],
-  "key":{
-    "m":{ "item": "mekanism:module_base" },
-    "p":{ "item":"mekanism:pellet_polonium" },
-    "t":{ "item":"mekanism:basic_chemical_tank" },
-    "a":{ "item":"minecraft:arrow" },
-    "c":{ "item":"mekanism:ultimate_control_circuit" }
+  "pattern": [
+    "ata",
+    "cmc",
+    "ppp"
+  ],
+  "key": {
+    "m": "mekanism:module_base",
+    "p": "mekanism:pellet_polonium",
+    "t": "mekanism:basic_chemical_tank",
+    "a": "minecraft:arrow",
+    "c": "mekanism:ultimate_control_circuit"
   }
 }

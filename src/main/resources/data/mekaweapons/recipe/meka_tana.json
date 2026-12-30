@@ -1,20 +1,18 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "mekaweapons:meka_tana"
-    }
-  ],
-  "type":"minecraft:crafting_shaped",
-  "result":{
-    "id":"mekaweapons:meka_tana"
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "mekaweapons:meka_tana"
   },
-  "pattern":[ "pkp", "hch", " b " ],
-  "key":{
-    "p":{ "item":"mekanism:pellet_plutonium" },
-    "k":{ "item":"mekaweapons:katana_blade" },
-    "h":{ "item":"mekanism:hdpe_sheet" },
-    "c":{ "tag":"c:circuits/ultimate" },
-    "b":{ "item":"mekanism:basic_induction_cell" }
+  "pattern": [
+    "pkp",
+    "hch",
+    " b "
+  ],
+  "key": {
+    "p": "mekanism:pellet_plutonium",
+    "k": "mekaweapons:katana_blade",
+    "h": "mekanism:hdpe_sheet",
+    "c": "#c:circuits/ultimate",
+    "b": "mekanism:basic_induction_cell"
   }
 }

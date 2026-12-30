@@ -1,0 +1,39 @@
+{
+  "values": {
+    "mekaweapons:meka_tana": [
+      "mekanism:teleportation_unit",
+      "mekaweapons:attackamplification_unit",
+      "mekaweapons:sweeping_unit",
+      "mekaweapons:looting_unit",
+      "mekaweapons:fireaspect_unit",
+      "mekaweapons:knockback_unit",
+      "mekaweapons:enchantment_unit"
+    ],
+    "mekaweapons:meka_bow": [
+      "mekaweapons:attackamplification_unit",
+      "mekaweapons:autofire_unit",
+      "mekaweapons:arrowenergy_unit",
+      "mekaweapons:drawspeed_unit",
+      "mekaweapons:gravitydampener_unit",
+      "mekaweapons:looting_unit",
+      "mekaweapons:punch_unit",
+      "mekaweapons:chemicalarrow_unit",
+      "mekaweapons:enchantment_unit"
+    ],
+    "mekaweapons:meka_gun": [
+      "mekaweapons:attackamplification_unit",
+      "mekaweapons:looting_unit",
+      "mekaweapons:cooling_unit",
+      "mekaweapons:enchantment_unit"
+    ],
+    "mekaweapons:meka_rifle": [
+      "mekaweapons:attackamplification_unit",
+      "mekaweapons:plasmablast_unit",
+      "mekaweapons:looting_unit",
+      "mekaweapons:enchantment_unit"
+    ]
+  },
+  "remove": {
+    "mekaweapons:magnetizer": "mekanism:energy_unit"
+  }
+}

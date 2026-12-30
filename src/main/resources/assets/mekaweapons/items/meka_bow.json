@@ -1,0 +1,54 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:using_item",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "mekaweapons:item/meka_bow",
+      "tints": [
+        {
+          "type": "mekanism:color_modulation_unit"
+        }
+      ]
+    },
+    "on_true": {
+      "type": "minecraft:range_dispatch",
+      "property": "mekaweapons:bow_pull",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "mekaweapons:item/meka_bow_pulling_0",
+        "tints": [
+          {
+            "type": "mekanism:color_modulation_unit"
+          }
+        ]
+      },
+      "entries": [
+        {
+          "threshold": 0.65,
+          "model": {
+            "type": "minecraft:model",
+            "model": "mekaweapons:item/meka_bow_pulling_1",
+            "tints": [
+              {
+                "type": "mekanism:color_modulation_unit"
+              }
+            ]
+          }
+        },
+        {
+          "threshold": 0.9,
+          "model": {
+            "type": "minecraft:model",
+            "model": "mekaweapons:item/meka_bow_pulling_2",
+            "tints": [
+              {
+                "type": "mekanism:color_modulation_unit"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

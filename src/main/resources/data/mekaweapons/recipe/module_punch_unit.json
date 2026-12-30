@@ -1,20 +1,22 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "mekaweapons:module_punch_unit"
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "mekanism:module",
+    "components": {
+      "mekanism:module_type": "mekaweapons:punch_unit",
+      "minecraft:rarity": "uncommon"
     }
-  ],
-  "type":"minecraft:crafting_shaped",
-  "result":{
-    "id":"mekaweapons:module_punch_unit"
   },
-  "pattern":[ "sas", "rmr", "ppp" ],
-  "key":{
-    "m":{ "item": "mekanism:module_base" },
-    "p":{ "item":"mekanism:pellet_polonium" },
-    "a":{ "item":"minecraft:arrow" },
-    "s":{ "item":"minecraft:piston" },
-    "r":{ "item":"mekanism:alloy_reinforced" }
+  "pattern": [
+    "sas",
+    "rmr",
+    "ppp"
+  ],
+  "key": {
+    "m": "mekanism:module_base",
+    "p": "mekanism:pellet_polonium",
+    "a": "minecraft:arrow",
+    "s": "minecraft:piston",
+    "r": "mekanism:alloy_reinforced"
   }
 }

@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mekaweapons:item/meka_rifle",
+    "tints": [
+      {
+        "type": "mekanism:color_modulation_unit"
+      }
+    ]
+  }
+}

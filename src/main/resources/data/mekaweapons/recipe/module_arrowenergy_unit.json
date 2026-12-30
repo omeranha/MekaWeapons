@@ -1,19 +1,22 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "mekaweapons:module_arrowenergy_unit"
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "mekanism:module",
+    "components": {
+      "mekanism:module_type": "mekaweapons:arrowenergy_unit",
+      "minecraft:rarity": "rare"
     }
-  ],
-  "type":"minecraft:crafting_shaped",
-  "result":{
-    "id":"mekaweapons:module_arrowenergy_unit"
   },
-  "pattern":[ "ece", "ama", "ppp" ],
-  "key":{
-    "m":{ "item": "mekanism:module_base" },
-    "p":{ "item":"mekanism:pellet_polonium" },
-    "c":{ "item":"minecraft:arrow" },
-    "a":{ "item":"mekanism:energy_tablet" },
-    "e":{ "item":"mekanism:elite_control_circuit" }
-  }}
+  "pattern": [
+    "ece",
+    "ama",
+    "ppp"
+  ],
+  "key": {
+    "m": "mekanism:module_base",
+    "p": "mekanism:pellet_polonium",
+    "c": "minecraft:arrow",
+    "a": "mekanism:energy_tablet",
+    "e": "mekanism:elite_control_circuit"
+  }
+}

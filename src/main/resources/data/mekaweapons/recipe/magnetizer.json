@@ -1,20 +1,18 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "mekaweapons:magnetizer"
-    }
-  ],
-  "type":"minecraft:crafting_shaped",
-  "result":{
-    "id":"mekaweapons:magnetizer"
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "mekaweapons:magnetizer"
   },
-  "pattern":[ "rcr", "iti", "rer" ],
-  "key":{
-    "r":{ "tag":"c:ingots/refined_obsidian" },
-    "i":{ "tag":"c:ingots/iron" },
-    "t":{ "item":"mekanism:teleportation_core" },
-    "c":{ "tag":"c:circuits/ultimate" },
-    "e":{ "item":"mekanism:energy_tablet" }
+  "pattern": [
+    "rcr",
+    "iti",
+    "rer"
+  ],
+  "key": {
+    "r": "#c:ingots/refined_obsidian",
+    "i": "#c:ingots/iron",
+    "t": "mekanism:teleportation_core",
+    "c": "#c:circuits/ultimate",
+    "e": "mekanism:energy_tablet"
   }
 }

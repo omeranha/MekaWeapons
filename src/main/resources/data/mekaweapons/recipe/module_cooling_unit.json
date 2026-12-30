@@ -1,20 +1,22 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "mekaweapons:module_cooling_unit"
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "mekanism:module",
+    "components": {
+      "mekanism:module_type": "mekaweapons:cooling_unit",
+      "minecraft:rarity": "rare"
     }
-  ],
-  "type":"minecraft:crafting_shaped",
-  "result":{
-    "id":"mekaweapons:module_cooling_unit"
   },
-  "pattern":[ "aia", "cmc", "ppp" ],
-  "key":{
-    "m":{ "item": "mekanism:module_base" },
-    "p":{ "item":"mekanism:pellet_polonium" },
-    "i":{ "item":"minecraft:blue_ice" },
-    "a":{ "item":"mekanism:alloy_atomic" },
-    "c":{ "item":"mekanism:ultimate_control_circuit" }
+  "pattern": [
+    "aia",
+    "cmc",
+    "ppp"
+  ],
+  "key": {
+    "m": "mekanism:module_base",
+    "p": "mekanism:pellet_polonium",
+    "i": "minecraft:blue_ice",
+    "a": "mekanism:alloy_atomic",
+    "c": "mekanism:ultimate_control_circuit"
   }
 }

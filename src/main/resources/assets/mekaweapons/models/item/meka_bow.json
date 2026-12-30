@@ -564,11 +564,6 @@
 			"faces": {"up": {"uv": [4, 4, 12, 10.7], "texture": "#glow_green", "neoforge_data": {"block_light": 15, "sky_light": 15, "ambient_occlusion": false}}}
 		}
 	],
-	"overrides": [
-		{"predicate": {"mekanism:pulling": 1}, "model": "mekaweapons:item/meka_bow_pulling_0"},
-		{"predicate": {"mekanism:pulling": 1, "mekanism:pull": 0.65}, "model": "mekaweapons:item/meka_bow_pulling_1"},
-		{"predicate": {"mekanism:pulling": 1, "mekanism:pull": 0.9}, "model": "mekaweapons:item/meka_bow_pulling_2"}
-	],
 	"display": {
 		"thirdperson_righthand": {"rotation": [0, 90, 0], "translation": [0, -3.25, 3]},
 		"thirdperson_lefthand": {"rotation": [0, -90, 0], "translation": [0, -3.25, 3]},

@@ -1,20 +1,22 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:item_exists",
-      "item": "mekaweapons:module_plasmablast_unit"
+  "type": "minecraft:crafting_shaped",
+  "result": {
+    "id": "mekanism:module",
+    "components": {
+      "mekanism:module_type": "mekaweapons:plasmablast_unit",
+      "minecraft:rarity": "epic"
     }
-  ],
-  "type":"minecraft:crafting_shaped",
-  "result":{
-    "id":"mekaweapons:module_plasmablast_unit"
   },
-  "pattern":[ "afa", "cmc", "ppp" ],
-  "key":{
-    "m":{ "item": "mekanism:module_base" },
-    "p":{ "item":"mekanism:pellet_plutonium" },
-    "f":{ "item":"minecraft:fire_charge" },
-    "a":{ "item":"mekanism:alloy_atomic" },
-    "c":{ "item":"mekanism:ultimate_control_circuit" }
+  "pattern": [
+    "afa",
+    "cmc",
+    "ppp"
+  ],
+  "key": {
+    "m": "mekanism:module_base",
+    "p": "mekanism:pellet_plutonium",
+    "f": "minecraft:fire_charge",
+    "a": "mekanism:alloy_atomic",
+    "c": "mekanism:ultimate_control_circuit"
   }
 }

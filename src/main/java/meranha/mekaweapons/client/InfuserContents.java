@@ -13,30 +13,30 @@ import net.minecraft.world.item.ItemStack;
  */
 public record InfuserContents(ItemStack book, ItemStack weapon) {
 
-    public static final InfuserContents EMPTY = new InfuserContents(ItemStack.EMPTY, ItemStack.EMPTY);
+	public static final InfuserContents EMPTY = new InfuserContents(ItemStack.EMPTY, ItemStack.EMPTY);
 
-    public static final Codec<InfuserContents> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            ItemStack.OPTIONAL_CODEC.optionalFieldOf("book", ItemStack.EMPTY).forGetter(InfuserContents::book),
-            ItemStack.OPTIONAL_CODEC.optionalFieldOf("weapon", ItemStack.EMPTY).forGetter(InfuserContents::weapon)
-    ).apply(instance, InfuserContents::new));
+	public static final Codec<InfuserContents> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+			ItemStack.OPTIONAL_CODEC.optionalFieldOf("book", ItemStack.EMPTY).forGetter(InfuserContents::book),
+			ItemStack.OPTIONAL_CODEC.optionalFieldOf("weapon", ItemStack.EMPTY).forGetter(InfuserContents::weapon)
+	).apply(instance, InfuserContents::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, InfuserContents> STREAM_CODEC = StreamCodec.composite(
-            ItemStack.OPTIONAL_STREAM_CODEC, InfuserContents::book,
-            ItemStack.OPTIONAL_STREAM_CODEC, InfuserContents::weapon,
-            InfuserContents::new
-    );
+	public static final StreamCodec<RegistryFriendlyByteBuf, InfuserContents> STREAM_CODEC = StreamCodec.composite(
+			ItemStack.OPTIONAL_STREAM_CODEC, InfuserContents::book,
+			ItemStack.OPTIONAL_STREAM_CODEC, InfuserContents::weapon,
+			InfuserContents::new
+	);
 
-    public boolean isEmpty() {
-        return book.isEmpty() && weapon.isEmpty();
-    }
+	public boolean isEmpty() {
+		return book.isEmpty() && weapon.isEmpty();
+	}
 
-    /**
-     * Non-empty contents, for dropping or listing in a tooltip.
-     */
-    public List<ItemStack> nonEmpty() {
-        if (book.isEmpty()) {
-            return weapon.isEmpty() ? List.of() : List.of(weapon);
-        }
-        return weapon.isEmpty() ? List.of(book) : List.of(book, weapon);
-    }
+	/**
+	 * Non-empty contents, for dropping or listing in a tooltip.
+	 */
+	public List<ItemStack> nonEmpty() {
+		if (book.isEmpty()) {
+			return weapon.isEmpty() ? List.of() : List.of(weapon);
+		}
+		return weapon.isEmpty() ? List.of(book) : List.of(book, weapon);
+	}
 }
