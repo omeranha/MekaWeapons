@@ -1,0 +1,20 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mekaweapons:module_plasmablast_unit"
+    }
+  ],
+  "type":"minecraft:crafting_shaped",
+  "result":{
+    "item":"mekaweapons:module_plasmablast_unit"
+  },
+  "pattern":[ "afa", "cmc", "ppp" ],
+  "key":{
+    "m":{ "item": "mekanism:module_base" },
+    "p":{ "item":"mekanism:pellet_plutonium" },
+    "f":{ "item":"minecraft:fire_charge" },
+    "a":{ "item":"mekanism:alloy_atomic" },
+    "c":{ "item":"mekanism:ultimate_control_circuit" }
+  }
+}

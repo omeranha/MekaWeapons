@@ -1,4 +1,5 @@
 {
+	"format_version": "1.21.11",
 	"credit": "Made with Blockbench",
 	"textures": {
 		"0": "mekaweapons:item/meka_bow/bow_black",
@@ -9,11 +10,12 @@
 		"7": "mekaweapons:item/meka_bow/bow_darkgray",
 		"8": "mekaweapons:item/meka_bow/bow_blackgray",
 		"10": "mekaweapons:item/meka_bow/bow_graygray",
+		"glow_green": "mekaweapons:item/meka_bow/bow_green_glow",
 		"particle": "mekaweapons:item/meka_bow/bow_green"
 	},
 	"elements": [
 		{
-			"name": "Cam Down 1",
+			"name": "cam_down_1",
 			"from": [5, 0, 7.5],
 			"to": [6.5, 0.5, 8],
 			"faces": {
@@ -26,7 +28,7 @@
 			}
 		},
 		{
-			"name": "Cam Down 2",
+			"name": "cam_down_2",
 			"from": [4.5, 0.5, 7.5],
 			"to": [7, 2, 8],
 			"faces": {
@@ -39,7 +41,7 @@
 			}
 		},
 		{
-			"name": "Cam Down 3",
+			"name": "cam_down_3",
 			"from": [5, 2, 7.5],
 			"to": [6.5, 2.5, 8],
 			"faces": {
@@ -52,7 +54,7 @@
 			}
 		},
 		{
-			"name": "Limb Down 1",
+			"name": "limb_down_1",
 			"from": [5.5, 1, 7],
 			"to": [10.5, 1.5, 7.5],
 			"rotation": {"angle": 22.5, "axis": "z", "origin": [5.7, 1.2, 11]},
@@ -66,7 +68,7 @@
 			}
 		},
 		{
-			"name": "Limb Down 2",
+			"name": "limb_down_2",
 			"from": [10.1, 2.8, 7],
 			"to": [12.1, 3.3, 7.5],
 			"rotation": {"angle": 45, "axis": "z", "origin": [10.1, 3, 8]},
@@ -80,7 +82,7 @@
 			}
 		},
 		{
-			"name": "Bolt Down",
+			"name": "bolt_down",
 			"from": [12.1, 2.7, 6.9],
 			"to": [14.1, 3.4, 8.6],
 			"rotation": {"angle": 45, "axis": "z", "origin": [10.1, 3, 8]},
@@ -94,104 +96,104 @@
 			}
 		},
 		{
-			"name": "Bow Connect Down 1",
+			"name": "connector_down_1",
 			"from": [13.6, 3.4, 7.2],
 			"to": [14.1, 5.4, 8.3],
 			"rotation": {"angle": 45, "axis": "z", "origin": [10.1, 3, 7.5]},
 			"faces": {
-				"north": {"uv": [0, 0, 2, 8], "texture": "#1", "tintindex":0},
-				"east": {"uv": [0, 0, 4, 8], "texture": "#1", "tintindex":0},
-				"south": {"uv": [0, 0, 2, 8], "texture": "#1", "tintindex":0},
-				"west": {"uv": [0, 0, 4, 8], "texture": "#1", "tintindex":0},
-				"up": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex":0},
-				"down": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex":0}
+				"north": {"uv": [0, 0, 2, 8], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [0, 0, 4, 8], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [0, 0, 2, 8], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [0, 0, 4, 8], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex": 0}
 			}
 		},
 		{
-			"name": "Bow Connect Down 2",
+			"name": "connector_down_2",
 			"from": [12.1, 3.4, 7.2],
 			"to": [12.6, 5.6, 8.3],
 			"rotation": {"angle": 45, "axis": "z", "origin": [10.1, 3, 7.5]},
 			"faces": {
-				"north": {"uv": [2, 0, 4, 8], "texture": "#1", "tintindex":0},
-				"east": {"uv": [4, 8, 8, 16], "texture": "#1", "tintindex":0},
-				"south": {"uv": [4, 0, 6, 8], "texture": "#1", "tintindex":0},
-				"west": {"uv": [6, 0, 10, 8], "texture": "#1", "tintindex":0},
-				"up": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex":0},
-				"down": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex":0}
+				"north": {"uv": [2, 0, 4, 8], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [4, 8, 8, 16], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [4, 0, 6, 8], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [6, 0, 10, 8], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex": 0}
 			}
 		},
 		{
-			"name": "Bow Connect Down 3",
+			"name": "connector_down_3",
 			"from": [9.6, 6.2, 7.2],
 			"to": [10.1, 7.9, 8.3],
 			"rotation": {"angle": 22.5, "axis": "z", "origin": [9.5, 6.4, 7.5]},
 			"faces": {
-				"north": {"uv": [0, 0, 2, 6], "rotation": 180, "texture": "#1", "tintindex":0},
-				"east": {"uv": [0, 0, 4, 6], "texture": "#1", "tintindex":0},
-				"south": {"uv": [0, 0, 2, 6], "texture": "#1", "tintindex":0},
-				"west": {"uv": [0, 0, 4, 6], "texture": "#1", "tintindex":0},
-				"up": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex":0},
-				"down": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex":0}
+				"north": {"uv": [0, 0, 2, 6], "rotation": 180, "texture": "#1", "tintindex": 0},
+				"east": {"uv": [0, 0, 4, 6], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [0, 0, 2, 6], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [0, 0, 4, 6], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex": 0}
 			}
 		},
 		{
-			"name": "Bow Connect Down 4",
+			"name": "connector_down_4",
 			"from": [11, 6.6, 7.2],
 			"to": [11.5, 7.4, 8.3],
 			"rotation": {"angle": 22.5, "axis": "z", "origin": [9.5, 6.4, 7.5]},
 			"faces": {
-				"north": {"uv": [0, 0, 2, 3], "texture": "#1", "tintindex":0},
-				"east": {"uv": [0, 6, 4, 9], "texture": "#1", "tintindex":0},
-				"south": {"uv": [0, 3, 2, 6], "texture": "#1", "tintindex":0},
-				"west": {"uv": [0, 9, 4, 12], "texture": "#1", "tintindex":0},
-				"up": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex":0},
-				"down": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex":0}
+				"north": {"uv": [0, 0, 2, 3], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [0, 6, 4, 9], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [0, 3, 2, 6], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [0, 9, 4, 12], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex": 0}
 			}
 		},
 		{
-			"name": "Bow Connect Down 5",
+			"name": "connector_down_5",
 			"from": [9, 7.8, 7.2],
 			"to": [11, 8.8, 8.3],
 			"faces": {
-				"north": {"uv": [0, 0, 8, 4], "texture": "#1", "tintindex":0},
-				"east": {"uv": [4, 0, 8, 4], "texture": "#1", "tintindex":0},
-				"south": {"uv": [0, 0, 4, 8], "rotation": 90, "texture": "#1", "tintindex":0},
-				"west": {"uv": [0, 0, 4, 4], "rotation": 90, "texture": "#1", "tintindex":0},
-				"up": {"uv": [0, 0, 8, 4], "texture": "#1", "tintindex":0},
-				"down": {"uv": [0, 0, 8, 4], "texture": "#1", "tintindex":0}
+				"north": {"uv": [0, 0, 8, 4], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [4, 0, 8, 4], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [0, 0, 4, 8], "rotation": 90, "texture": "#1", "tintindex": 0},
+				"west": {"uv": [0, 0, 4, 4], "rotation": 90, "texture": "#1", "tintindex": 0},
+				"up": {"uv": [0, 0, 8, 4], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [0, 0, 8, 4], "texture": "#1", "tintindex": 0}
 			}
 		},
 		{
-			"name": "Bow Connect Down 6",
+			"name": "connector_down_6",
 			"from": [12.6, 3.4, 7.2],
 			"to": [13.6, 3.9, 8.3],
 			"rotation": {"angle": 45, "axis": "z", "origin": [10.1, 3, 7.5]},
 			"faces": {
-				"north": {"uv": [0, 0, 4, 2], "texture": "#1", "tintindex":0},
-				"east": {"uv": [0, 0, 1.1, 0.5], "texture": "#1", "tintindex":0},
-				"south": {"uv": [0, 0, 2, 4], "rotation": 90, "texture": "#1", "tintindex":0},
-				"west": {"uv": [0, 0, 1.1, 0.5], "texture": "#1", "tintindex":0},
-				"up": {"uv": [0, 0, 4, 4], "rotation": 180, "texture": "#1", "tintindex":0},
-				"down": {"uv": [0, 0, 1, 1.1], "texture": "#1", "tintindex":0}
+				"north": {"uv": [0, 0, 4, 2], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [0, 0, 1.1, 0.5], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [0, 0, 2, 4], "rotation": 90, "texture": "#1", "tintindex": 0},
+				"west": {"uv": [0, 0, 1.1, 0.5], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [0, 0, 4, 4], "rotation": 180, "texture": "#1", "tintindex": 0},
+				"down": {"uv": [0, 0, 1, 1.1], "texture": "#1", "tintindex": 0}
 			}
 		},
 		{
-			"name": "Bow Connect Down 7",
+			"name": "connector_down_7",
 			"from": [12.6, 5, 7.2],
 			"to": [13.6, 5.5, 8.3],
 			"rotation": {"angle": 45, "axis": "z", "origin": [10.1, 3, 7.5]},
 			"faces": {
-				"north": {"uv": [0, 0, 4, 2], "texture": "#1", "tintindex":0},
-				"east": {"uv": [0, 0, 1.1, 0.5], "texture": "#1", "tintindex":0},
-				"south": {"uv": [0, 0, 4, 2], "rotation": 180, "texture": "#1", "tintindex":0},
-				"west": {"uv": [0, 0, 1.1, 0.5], "texture": "#1", "tintindex":0},
-				"up": {"uv": [0, 0, 4, 4], "texture": "#1", "tintindex":0},
-				"down": {"uv": [8, 8, 12, 12], "rotation": 90, "texture": "#1", "tintindex":0}
+				"north": {"uv": [0, 0, 4, 2], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [0, 0, 1.1, 0.5], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [0, 0, 4, 2], "rotation": 180, "texture": "#1", "tintindex": 0},
+				"west": {"uv": [0, 0, 1.1, 0.5], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [0, 0, 4, 4], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [8, 8, 12, 12], "rotation": 90, "texture": "#1", "tintindex": 0}
 			}
 		},
 		{
-			"name": "Handle",
+			"name": "handle",
 			"from": [9.1, 8.8, 7.3],
 			"to": [10.9, 11.8, 8.2],
 			"faces": {
@@ -204,7 +206,7 @@
 			}
 		},
 		{
-			"name": "Bow Shelf 1",
+			"name": "shelf",
 			"from": [9, 11.5, 6.7],
 			"to": [11, 12, 8.8],
 			"faces": {
@@ -217,7 +219,7 @@
 			}
 		},
 		{
-			"name": "Bow Main 1",
+			"name": "riser_main_1",
 			"from": [9, 12, 7.7],
 			"to": [11, 15.3, 8.8],
 			"faces": {
@@ -230,7 +232,7 @@
 			}
 		},
 		{
-			"name": "Bow Connect Up 1",
+			"name": "connector_up_1",
 			"from": [9, 15.6, 7.2],
 			"to": [11, 16.6, 8.3],
 			"faces": {
@@ -243,7 +245,7 @@
 			}
 		},
 		{
-			"name": "Bow Main 2",
+			"name": "riser_main_2",
 			"from": [9, 14.9, 7.7],
 			"to": [11, 16.2, 8.6],
 			"rotation": {"angle": -45, "axis": "x", "origin": [8, 15.3, 8.2]},
@@ -257,7 +259,7 @@
 			}
 		},
 		{
-			"name": "Cam Up 1",
+			"name": "cam_up_1",
 			"from": [5, 21.9, 7.5],
 			"to": [6.5, 22.4, 8],
 			"faces": {
@@ -270,7 +272,7 @@
 			}
 		},
 		{
-			"name": "Cam Up 2",
+			"name": "cam_up_2",
 			"from": [4.5, 22.4, 7.5],
 			"to": [7, 23.9, 8],
 			"faces": {
@@ -283,7 +285,7 @@
 			}
 		},
 		{
-			"name": "Cam Up 3",
+			"name": "cam_up_3",
 			"from": [5, 23.9, 7.5],
 			"to": [6.5, 24.4, 8],
 			"faces": {
@@ -296,7 +298,7 @@
 			}
 		},
 		{
-			"name": "Limb Up 1",
+			"name": "limb_up_1",
 			"from": [5.5, 22.9, 7],
 			"to": [10.5, 23.4, 7.5],
 			"rotation": {"angle": -22.5, "axis": "z", "origin": [5.7, 23.2, 11]},
@@ -310,7 +312,7 @@
 			}
 		},
 		{
-			"name": "Limb Up 2",
+			"name": "limb_up_2",
 			"from": [10.1, 21.1, 7],
 			"to": [12.1, 21.6, 7.5],
 			"rotation": {"angle": -45, "axis": "z", "origin": [10.1, 21.4, 10]},
@@ -324,7 +326,7 @@
 			}
 		},
 		{
-			"name": "Bolt Up",
+			"name": "bolt_up",
 			"from": [12.1, 21, 6.9],
 			"to": [14.1, 21.7, 8.6],
 			"rotation": {"angle": -45, "axis": "z", "origin": [10.1, 21.4, 10]},
@@ -338,35 +340,35 @@
 			}
 		},
 		{
-			"name": "Bow Connect Up 2",
+			"name": "connector_up_2",
 			"from": [13.6, 19, 7.2],
 			"to": [14.1, 21, 8.3],
 			"rotation": {"angle": -45, "axis": "z", "origin": [10.1, 21.4, 7.5]},
 			"faces": {
-				"north": {"uv": [6, 4, 8, 11], "texture": "#5", "tintindex":0},
-				"east": {"uv": [5, 5, 9, 11], "texture": "#5", "tintindex":0},
-				"south": {"uv": [6, 4, 8, 11], "texture": "#5", "tintindex":0},
-				"west": {"uv": [6, 5, 10, 11], "texture": "#5", "tintindex":0},
-				"up": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex":0},
-				"down": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex":0}
+				"north": {"uv": [6, 4, 8, 11], "texture": "#5", "tintindex": 0},
+				"east": {"uv": [5, 5, 9, 11], "texture": "#5", "tintindex": 0},
+				"south": {"uv": [6, 4, 8, 11], "texture": "#5", "tintindex": 0},
+				"west": {"uv": [6, 5, 10, 11], "texture": "#5", "tintindex": 0},
+				"up": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex": 0}
 			}
 		},
 		{
-			"name": "Bow Connect Up 3",
+			"name": "connector_up_3",
 			"from": [12.1, 18.8, 7.2],
 			"to": [12.6, 21, 8.3],
 			"rotation": {"angle": -45, "axis": "z", "origin": [10.1, 21.4, 7.5]},
 			"faces": {
-				"north": {"uv": [4, 5, 6, 11], "texture": "#5", "tintindex":0},
-				"east": {"uv": [4, 4, 8, 11], "texture": "#5", "tintindex":0},
-				"south": {"uv": [4, 4, 6, 11], "texture": "#5", "tintindex":0},
-				"west": {"uv": [4, 4, 8, 11], "texture": "#5", "tintindex":0},
-				"up": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex":0},
-				"down": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex":0}
+				"north": {"uv": [4, 5, 6, 11], "texture": "#5", "tintindex": 0},
+				"east": {"uv": [4, 4, 8, 11], "texture": "#5", "tintindex": 0},
+				"south": {"uv": [4, 4, 6, 11], "texture": "#5", "tintindex": 0},
+				"west": {"uv": [4, 4, 8, 11], "texture": "#5", "tintindex": 0},
+				"up": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [0, 0, 0.5, 1.1], "texture": "#1", "tintindex": 0}
 			}
 		},
 		{
-			"name": "Bow Connect Up 4",
+			"name": "connector_up_4",
 			"from": [9.5, 16.5, 7.2],
 			"to": [10, 18.2, 8.3],
 			"rotation": {"angle": -22.5, "axis": "z", "origin": [9.5, 17.8, 7.5]},
@@ -380,7 +382,7 @@
 			}
 		},
 		{
-			"name": "Bow Connect Up 5",
+			"name": "connector_up_5",
 			"from": [11, 17, 7.2],
 			"to": [11.5, 17.8, 8.3],
 			"rotation": {"angle": -22.5, "axis": "z", "origin": [9.5, 17.8, 7.5]},
@@ -394,35 +396,35 @@
 			}
 		},
 		{
-			"name": "Bow Connect Up 6",
+			"name": "connector_up_6",
 			"from": [12.6, 20.5, 7.2],
 			"to": [13.6, 21, 8.3],
 			"rotation": {"angle": -45, "axis": "z", "origin": [10.1, 21.4, 7.5]},
 			"faces": {
-				"north": {"uv": [0, 0, 4, 2], "texture": "#1", "tintindex":0},
-				"east": {"uv": [0, 0, 1.1, 0.5], "texture": "#1", "tintindex":0},
-				"south": {"uv": [0, 0, 2, 4], "texture": "#1", "tintindex":0},
-				"west": {"uv": [0, 0, 1.1, 0.5], "texture": "#1", "tintindex":0},
-				"up": {"uv": [0, 0, 4, 4], "texture": "#1", "tintindex":0},
-				"down": {"uv": [0, 0, 4, 4], "texture": "#1", "tintindex":0}
+				"north": {"uv": [0, 0, 4, 2], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [0, 0, 1.1, 0.5], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [0, 0, 2, 4], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [0, 0, 1.1, 0.5], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [0, 0, 4, 4], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [0, 0, 4, 4], "texture": "#1", "tintindex": 0}
 			}
 		},
 		{
-			"name": "Bow Connect Up 7",
+			"name": "connector_up_7",
 			"from": [12.6, 18.9, 7.2],
 			"to": [13.7, 19.4, 8.3],
 			"rotation": {"angle": -45, "axis": "z", "origin": [10.1, 21.4, 7.5]},
 			"faces": {
-				"north": {"uv": [6, 11, 10, 12], "texture": "#1", "tintindex":0},
-				"east": {"uv": [3, 10, 13.1, 12.5], "texture": "#1", "tintindex":0},
-				"south": {"uv": [6, 11, 10, 13], "texture": "#1", "tintindex":0},
-				"west": {"uv": [0, 0, 1.1, 0.5], "texture": "#1"},
-				"up": {"uv": [0, 0, 4, 4], "texture": "#1", "tintindex":0},
-				"down": {"uv": [8, 8, 12, 12], "texture": "#1", "tintindex":0}
+				"north": {"uv": [6, 11, 10, 12], "texture": "#1", "tintindex": 0},
+				"east": {"uv": [3, 10, 13.1, 12.5], "texture": "#1", "tintindex": 0},
+				"south": {"uv": [6, 11, 10, 13], "texture": "#1", "tintindex": 0},
+				"west": {"uv": [0, 0, 1.1, 0.5], "texture": "#1", "tintindex": 0},
+				"up": {"uv": [0, 0, 4, 4], "texture": "#1", "tintindex": 0},
+				"down": {"uv": [8, 8, 12, 12], "texture": "#1", "tintindex": 0}
 			}
 		},
 		{
-			"name": "String 1",
+			"name": "string_1",
 			"from": [4.5, 2, 7.7],
 			"to": [4.6, 13.1, 7.8],
 			"faces": {
@@ -435,7 +437,7 @@
 			}
 		},
 		{
-			"name": "String 2",
+			"name": "string_2",
 			"from": [5.7, 1.5, 8],
 			"to": [5.8, 12.2, 8.1],
 			"faces": {
@@ -448,7 +450,7 @@
 			}
 		},
 		{
-			"name": "Limb Down 3",
+			"name": "limb_down_3",
 			"from": [5.5, 1, 8],
 			"to": [10.5, 1.5, 8.5],
 			"rotation": {"angle": 22.5, "axis": "z", "origin": [5.7, 1.2, 11]},
@@ -462,7 +464,7 @@
 			}
 		},
 		{
-			"name": "Limb Down 4",
+			"name": "limb_down_4",
 			"from": [10.1, 2.8, 8],
 			"to": [12.1, 3.3, 8.5],
 			"rotation": {"angle": 45, "axis": "z", "origin": [10.1, 3, 8]},
@@ -476,7 +478,7 @@
 			}
 		},
 		{
-			"name": "Limb Up 3",
+			"name": "limb_up_3",
 			"from": [5.5, 22.9, 8],
 			"to": [10.5, 23.4, 8.5],
 			"rotation": {"angle": -22.5, "axis": "z", "origin": [5.7, 23.2, 11]},
@@ -490,7 +492,7 @@
 			}
 		},
 		{
-			"name": "Limb Up 4",
+			"name": "limb_up_4",
 			"from": [10.1, 21.1, 8],
 			"to": [12.1, 21.6, 8.5],
 			"rotation": {"angle": -45, "axis": "z", "origin": [10.1, 21.4, 10]},
@@ -504,7 +506,7 @@
 			}
 		},
 		{
-			"name": "String 3",
+			"name": "string_3",
 			"from": [4.5, 11.3, 7.7],
 			"to": [4.6, 22.4, 7.8],
 			"faces": {
@@ -517,7 +519,7 @@
 			}
 		},
 		{
-			"name": "String 4",
+			"name": "string_4",
 			"from": [5.7, 12.2, 8],
 			"to": [5.8, 22.9, 8.1],
 			"faces": {
@@ -528,6 +530,38 @@
 				"up": {"uv": [0, 0, 0.1, 0.1], "texture": "#1"},
 				"down": {"uv": [0, 0, 0.1, 0.1], "texture": "#1"}
 			}
+		},
+		{
+			"name": "cam_down_2_glow",
+			"from": [4.48, 0.48, 7.48],
+			"to": [7.02, 2.02, 8.02],
+			"faces": {
+				"north": {"uv": [4, 5, 11.5, 10.5], "texture": "#glow_green", "forge_data": {"block_light": 15, "sky_light": 15, "ambient_occlusion": false}},
+				"south": {"uv": [4, 5, 11.5, 10.5], "texture": "#glow_green", "forge_data": {"block_light": 15, "sky_light": 15, "ambient_occlusion": false}}
+			}
+		},
+		{
+			"name": "bolt_down_glow",
+			"from": [12.08, 2.68, 6.88],
+			"to": [14.12, 3.42, 8.62],
+			"rotation": {"angle": 45, "axis": "z", "origin": [10.1, 3, 8]},
+			"faces": {"down": {"uv": [4, 4, 12, 10.7], "texture": "#glow_green", "forge_data": {"block_light": 15, "sky_light": 15, "ambient_occlusion": false}}}
+		},
+		{
+			"name": "cam_up_2_glow",
+			"from": [4.48, 22.38, 7.48],
+			"to": [7.02, 23.92, 8.02],
+			"faces": {
+				"north": {"uv": [4, 5, 11.5, 10.5], "texture": "#glow_green", "forge_data": {"block_light": 15, "sky_light": 15, "ambient_occlusion": false}},
+				"south": {"uv": [4, 5, 11.5, 10.5], "texture": "#glow_green", "forge_data": {"block_light": 15, "sky_light": 15, "ambient_occlusion": false}}
+			}
+		},
+		{
+			"name": "bolt_up_glow",
+			"from": [12.08, 20.98, 6.88],
+			"to": [14.12, 21.72, 8.62],
+			"rotation": {"angle": -45, "axis": "z", "origin": [10.1, 21.4, 10]},
+			"faces": {"up": {"uv": [4, 4, 12, 10.7], "texture": "#glow_green", "forge_data": {"block_light": 15, "sky_light": 15, "ambient_occlusion": false}}}
 		}
 	],
 	"overrides": [
@@ -536,38 +570,21 @@
 		{"predicate": {"mekanism:pulling": 1, "mekanism:pull": 0.9}, "model": "mekaweapons:item/mekabow_pulling_2"}
 	],
 	"display": {
-		"thirdperson_righthand": {
-			"rotation": [0, 90, 0],
-			"translation": [0, -3.25, 3]
-		},
-		"thirdperson_lefthand": {
-			"rotation": [0, -90, 0],
-			"translation": [0, -3.25, 3]
-		},
-		"firstperson_righthand": {
-			"rotation": [0, 90, 0],
-			"translation": [-0.75, -1.75, 3],
-			"scale": [1, 0.75, 1]
-		},
-		"firstperson_lefthand": {
-			"rotation": [0, -90, 0],
-			"translation": [-0.75, -1.75, 3],
-			"scale": [1, 0.75, 1]
-		},
-		"ground": {
-			"rotation": [0, 0, 45],
-			"translation": [3, -3.5, 0],
-			"scale": [0.7, 0.7, 0.7]
-		},
-		"gui": {
-			"rotation": [0, -25, 133],
-			"translation": [1.5, 2.75, 0],
-			"scale": [0.8, 0.8, 1]
-		},
-		"fixed": {
-			"rotation": [0, -180, 133],
-			"translation": [-1.25, 2.75, -1],
-			"scale": [0.8, 0.8, 1]
-		}
-	}
+		"thirdperson_righthand": {"rotation": [0, 90, 0], "translation": [0, -3.25, 3]},
+		"thirdperson_lefthand": {"rotation": [0, -90, 0], "translation": [0, -3.25, 3]},
+		"firstperson_righthand": {"rotation": [0, 90, 0], "translation": [-0.75, -1.75, 3], "scale": [1, 0.75, 1]},
+		"firstperson_lefthand": {"rotation": [0, -90, 0], "translation": [-0.75, -1.75, 3], "scale": [1, 0.75, 1]},
+		"ground": {"rotation": [0, 0, 45], "translation": [3, -3.5, 0], "scale": [0.7, 0.7, 0.7]},
+		"gui": {"rotation": [0, -25, 133], "translation": [1.5, 2.75, 0], "scale": [0.8, 0.8, 1]},
+		"fixed": {"rotation": [0, -180, 133], "translation": [-1.25, 2.75, -1], "scale": [0.8, 0.8, 1]}
+	},
+	"groups": [
+		{"name": "riser", "origin": [8, 8, 8], "scope": 0, "color": 0, "children": [13, 14, 15, 16, 17]},
+		{"name": "limb_down", "origin": [8, 8, 8], "scope": 0, "color": 0, "children": [0, 1, 2, 3, 4, 5, 32, 33]},
+		{"name": "connectors_down", "origin": [8, 8, 8], "scope": 0, "color": 0, "children": [6, 7, 8, 9, 10, 11, 12]},
+		{"name": "limb_up", "origin": [8, 8, 8], "scope": 0, "color": 0, "children": [18, 19, 20, 21, 22, 23, 34, 35]},
+		{"name": "connectors_up", "origin": [8, 8, 8], "scope": 0, "color": 0, "children": [24, 25, 26, 27, 28, 29]},
+		{"name": "strings", "origin": [8, 8, 8], "scope": 0, "color": 0, "children": [30, 31, 36, 37]},
+		{"name": "glow", "origin": [8, 8, 8], "scope": 0, "color": 3, "children": [38, 39, 40, 41]}
+	]
 }

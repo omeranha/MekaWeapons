@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mekaweapons:module_fireaspect_unit"
+    }
+  ],
+  "type":"minecraft:crafting_shaped",
+  "result":{
+    "item":"mekaweapons:module_fireaspect_unit"
+  },
+  "pattern":[ "ibi", "imi", "hhh" ],
+  "key":{
+    "m":{ "item": "mekanism:module_base" },
+    "i":{ "item": "mekanism:alloy_infused" },
+    "b":{ "item": "minecraft:blaze_rod" },
+    "h":{ "item": "mekanism:hdpe_sheet" }
+  }
+}

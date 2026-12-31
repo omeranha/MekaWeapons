@@ -5,6 +5,7 @@ license="MIT"
 modId="mekaweapons"
 version="${mod_version}"
 displayName="Mekanism: Weapons"
+logoFile="logo.png"
 authors="oMeranha"
 description='''Weapons for Mekanism.'''
 [[dependencies.mekaweapons]]
@@ -24,4 +25,10 @@ description='''Weapons for Mekanism.'''
     mandatory=true
     versionRange="10.4.0.14"
     ordering="AFTER"
+    side="BOTH"
+[[dependencies.mekaweapons]]
+    modId="curios"
+    mandatory=false
+    versionRange="[5.0,)"
+    ordering="NONE"
     side="BOTH"

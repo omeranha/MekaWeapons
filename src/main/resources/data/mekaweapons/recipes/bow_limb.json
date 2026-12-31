@@ -1,9 +1,15 @@
 {
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mekaweapons:bow_limb"
+    }
+  ],
   "type":"minecraft:crafting_shaped",
   "result":{
     "item":"mekaweapons:bow_limb"
   },
-  "pattern":[ "   ", "sss", "ggg" ],
+  "pattern":[ "s", "g" ],
   "key":{
     "s":{ "item":"minecraft:string" },
     "g":{ "tag":"forge:glass_panes" }

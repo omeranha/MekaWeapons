@@ -1,15 +1,21 @@
 {
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mekaweapons:meka_gun"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "result": {
     "item": "mekaweapons:meka_gun"
   },
-  "pattern": [ "plp", "oao", "cbc" ],
+  "pattern": [ "flf", "aca", "pbp" ],
   "key": {
     "l": { "item":"mekanism:laser" },
     "c": { "tag":"forge:circuits/ultimate" },
-    "p": { "item":"mekanism:pellet_polonium" },
+    "p": { "item":"mekanism:pellet_plutonium" },
     "b": { "item":"mekanism:basic_induction_cell" },
-    "o": { "tag":"forge:ingots/refined_obsidian" },
+    "f": { "item":"mekaweapons:fiber_optic_glass" },
     "a": { "item":"mekanism:laser_amplifier" }
   }
 }

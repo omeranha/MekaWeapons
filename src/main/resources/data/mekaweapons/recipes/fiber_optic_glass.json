@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mekaweapons:fiber_optic_glass"
+    }
+  ],
+  "type":"minecraft:crafting_shaped",
+  "result":{
+    "item":"mekaweapons:fiber_optic_glass"
+  },
+  "pattern":[ "hrh", "hgh", "hgh" ],
+  "key":{
+    "g":{ "tag":"forge:glass_panes" },
+    "r":{ "tag":"forge:ingots/refined_glowstone" },
+    "h":{ "item":"mekanism:hdpe_sheet" }
+  }
+}

@@ -1,15 +1,20 @@
 {
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mekaweapons:mekabow"
+    }
+  ],
   "type":"minecraft:crafting_shaped",
   "result":{
     "item":"mekaweapons:mekabow"
   },
-  "pattern":[ "pbp", "iei", "oso" ],
+  "pattern":[ "pbp", "heh", "sss" ],
   "key":{
     "s":{ "item":"mekaweapons:bow_limb" },
-    "i":{ "tag":"forge:ingots/steel" },
-    "p":{ "item":"mekanism:pellet_polonium" },
+    "h":{ "item":"mekanism:hdpe_sheet" },
+    "p":{ "item":"mekanism:pellet_plutonium" },
     "e":{ "item":"mekanism:basic_induction_cell" },
-    "b":{ "item":"mekaweapons:bow_riser" },
-    "o":{ "tag":"forge:ingots/refined_obsidian" }
+    "b":{ "item":"mekaweapons:bow_riser" }
   }
 }

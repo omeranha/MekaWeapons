@@ -1,4 +1,10 @@
 {
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mekaweapons:bow_limb"
+    }
+  ],
   "type":"minecraft:crafting_shaped",
   "result":{
     "item":"mekaweapons:bow_riser"

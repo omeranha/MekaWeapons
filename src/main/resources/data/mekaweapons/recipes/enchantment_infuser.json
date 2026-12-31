@@ -1,0 +1,20 @@
+{
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "mekaweapons:enchantment_infuser"
+    }
+  ],
+  "type":"minecraft:crafting_shaped",
+  "result":{
+    "item":"mekaweapons:enchantment_infuser"
+  },
+  "pattern":[ "ete", "rbr", "sss" ],
+  "key":{
+    "b":{ "item": "minecraft:enchanting_table" },
+    "e":{ "item": "minecraft:emerald" },
+    "t":{ "item": "mekanism:alloy_atomic" },
+    "r":{ "item": "mekanism:alloy_reinforced" },
+    "s":{ "item": "mekanism:steel_casing" }
+  }
+}
