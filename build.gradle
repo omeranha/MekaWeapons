@@ -19,6 +19,7 @@ repositories {
     maven { url = "https://modmaven.dev/" }
     maven { url = "https://maven.terraformersmc.com/" }
     maven { url = "https://cursemaven.com" }
+    maven { url = "https://maven.blamejared.com/" }
 }
 
 base {
@@ -82,6 +83,9 @@ configurations {
 dependencies {
     implementation "mekanism:Mekanism:${minecraft_version}-${mekanism_version}"
     implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
     runtimeOnly "dev.emi:emi-neoforge:${emi_version}+${minecraft_version}"
     runtimeOnly "curse.maven:mmmmmmmmmmmm-225738:7943676"

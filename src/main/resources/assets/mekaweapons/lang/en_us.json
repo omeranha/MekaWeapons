@@ -73,6 +73,7 @@
 	"description.mekaweapons.cooling_unit": "Vents the Meka-Gun heat faster, at the cost of extra energy per shot.",
 	"description.mekaweapons.chemicalarrow_unit": "Adds a chemical tank to the Meka-Bow and infuses its arrows with the stored chemical. Accepts hydrogen, sulfuric acid, hydrogen chloride and water vapor.",
 	"description.mekaweapons.enchantment_unit": "Holds up to 4 enchantments infused from enchanted books using the Enchantment Infuser, and applies them to the weapon.",
+	"alias.mekaweapons.weapon": "Weapon",
 	"curios.identifier.magnetizer": "Magnetizer",
 
 	"gui.mekaweapons.render_tana": "Toggle Meka-Tana render on back",
