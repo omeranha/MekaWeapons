@@ -1,21 +1,22 @@
 package meranha.mekaweapons.client;
 
-import javax.annotation.Nonnull;
-
+import meranha.mekaweapons.MekaWeapons;
 import meranha.mekaweapons.items.MekaArrowEntity;
-import org.jetbrains.annotations.NotNull;
-
 import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.NotNull;
 
 public class MekaArrowRenderer extends ArrowRenderer<MekaArrowEntity> {
-    public MekaArrowRenderer(Context context) {
-        super(context);
-    }
+	private static final ResourceLocation TEXTURE = MekaWeapons.rl("textures/entity/meka_arrow.png");
 
-    @NotNull
-    public ResourceLocation getTextureLocation(@NotNull @Nonnull MekaArrowEntity entity) {
-        return new ResourceLocation("mekaweapons:textures/entity/meka_arrow.png");
-    }
+	public MekaArrowRenderer(Context context) {
+		super(context);
+	}
+
+	@NotNull
+	@Override
+	public ResourceLocation getTextureLocation(@NotNull MekaArrowEntity entity) {
+		return TEXTURE;
+	}
 }

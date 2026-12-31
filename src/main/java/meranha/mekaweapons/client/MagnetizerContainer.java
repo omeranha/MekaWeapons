@@ -10,16 +10,16 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 public class MagnetizerContainer extends FrequencyItemContainer<InventoryFrequency> implements IEmptyContainer {
-    public MagnetizerContainer(int id, Inventory inv, InteractionHand hand, ItemStack stack) {
-        super(MekaWeapons.MAGNETIZER_CONTAINER, id, inv, hand, stack);
-    }
+	public MagnetizerContainer(int id, Inventory inv, InteractionHand hand, ItemStack stack) {
+		super(MekaWeapons.MAGNETIZER_CONTAINER, id, inv, hand, stack);
+	}
 
-    @Override
-    public FrequencyType<InventoryFrequency> getFrequencyType() {
-        return FrequencyType.INVENTORY;
-    }
+	@Override
+	public FrequencyType<InventoryFrequency> getFrequencyType() {
+		return FrequencyType.INVENTORY;
+	}
 
-    public ItemStack getMagnetizerStack() {
-        return stack;
-    }
+	public ItemStack getMagnetizerStack() {
+		return stack;
+	}
 }

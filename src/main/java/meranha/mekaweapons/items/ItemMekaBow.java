@@ -1,56 +1,67 @@
 package meranha.mekaweapons.items;
 
+import static meranha.mekaweapons.MekaWeaponsUtils.*;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
-import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
-
-import meranha.mekaweapons.items.modules.DrawSpeedUnit;
-import meranha.mekaweapons.items.modules.WeaponAttackAmplificationUnit;
-import meranha.mekaweapons.items.modules.WeaponsModules;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
+import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 
-import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
-import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import mekanism.api.Action;
 import mekanism.api.AutomationType;
+import mekanism.api.chemical.gas.Gas;
+import mekanism.api.chemical.gas.IGasHandler.IMekanismGasHandler;
+import mekanism.api.chemical.gas.IGasTank;
 import mekanism.api.energy.IEnergyContainer;
 import mekanism.api.gear.IModule;
+import mekanism.api.gear.ModuleData;
 import mekanism.api.math.FloatingLong;
-import mekanism.api.math.FloatingLongSupplier;
+import mekanism.api.math.MathUtils;
 import mekanism.api.radial.RadialData;
 import mekanism.api.radial.mode.IRadialMode;
 import mekanism.api.radial.mode.NestedRadialMode;
 import mekanism.api.text.EnumColor;
+import mekanism.api.text.TextComponentUtil;
 import mekanism.client.key.MekKeyHandler;
 import mekanism.client.key.MekanismKeyHandler;
 import mekanism.common.MekanismLang;
+import mekanism.common.capabilities.Capabilities;
 import mekanism.common.capabilities.ItemCapabilityWrapper;
+import mekanism.common.capabilities.chemical.item.ChemicalTankSpec;
+import mekanism.common.capabilities.chemical.item.RateLimitMultiTankGasHandler;
 import mekanism.common.capabilities.energy.BasicEnergyContainer;
 import mekanism.common.capabilities.energy.item.RateLimitEnergyHandler;
 import mekanism.common.content.gear.IModuleContainerItem;
 import mekanism.common.content.gear.Module;
 import mekanism.common.content.gear.shared.ModuleEnergyUnit;
-import mekanism.common.lib.attribute.AttributeCache;
 import mekanism.common.lib.radial.IGenericRadialModeItem;
 import mekanism.common.lib.radial.data.NestingRadialData;
+import mekanism.common.registries.MekanismGases;
 import mekanism.common.registries.MekanismModules;
 import mekanism.common.util.StorageUtils;
 import meranha.mekaweapons.MekaWeapons;
 import meranha.mekaweapons.MekaWeaponsUtils;
-
+import meranha.mekaweapons.client.WeaponsLang;
+import meranha.mekaweapons.items.modules.ChemicalArrowEffect;
+import meranha.mekaweapons.items.modules.DrawSpeedUnit;
+import meranha.mekaweapons.items.modules.EnchantmentUnit;
+import meranha.mekaweapons.items.modules.WeaponsModules;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -65,246 +76,384 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.event.ForgeEventFactory;
 
-import static meranha.mekaweapons.MekaWeaponsUtils.*;
-
 public class ItemMekaBow extends BowItem implements IModuleContainerItem, IGenericRadialModeItem {
+	private static final ResourceLocation RADIAL_ID = MekaWeapons.rl("meka_bow");
+	private static final float VANILLA_DRAW_TICKS = 20.0F;
+	private static final float FULL_POWER_VELOCITY = 3.0F;
 
-    private final Int2ObjectMap<AttributeCache> attributeCaches = new Int2ObjectArrayMap<>(WeaponAttackAmplificationUnit.AttackDamage.values().length - 2);
-    private static final ResourceLocation RADIAL_ID = MekaWeapons.rl("meka_bow");
+	private final Map<Long, Multimap<Attribute, AttributeModifier>> attributeCache = new ConcurrentHashMap<>();
+	private final List<ChemicalTankSpec<Gas>> chemicalTankSpecs = new ArrayList<>();
 
-    public ItemMekaBow(@NotNull Properties properties) {
-        super(properties.rarity(Rarity.EPIC).setNoRepair().stacksTo(1));
-    }
+	public ItemMekaBow(@NotNull Properties properties) {
+		super(properties.rarity(Rarity.EPIC).setNoRepair().stacksTo(1));
+		chemicalTankSpecs.add(ChemicalTankSpec.<Gas>createFillOnly(MekaWeapons.general.chemicalArrowsTransferRate, MekaWeapons.general.chemicalArrowsCapacity,
+				gas -> gas == MekanismGases.HYDROGEN.get() || gas == MekanismGases.SULFURIC_ACID.get() || gas == MekanismGases.HYDROGEN_CHLORIDE.get() || gas == MekanismGases.WATER_VAPOR.get(),
+				stack -> hasModule(stack, WeaponsModules.CHEMICALARROW_UNIT)));
+	}
 
-    public void appendHoverText(@NotNull @Nonnull ItemStack stack, @Nullable Level world, @NotNull @Nonnull List<Component> tooltip, @NotNull TooltipFlag flag) {
-        if (MekKeyHandler.isKeyPressed(MekanismKeyHandler.detailsKey)) {
-            addModuleDetails(stack, tooltip);
-            return;
-        }
+	@Nullable
+	public static IGasTank getGasTank(ItemStack stack) {
+		if (stack.isEmpty()) {
+			return null;
+		}
+		return stack.getCapability(Capabilities.GAS_HANDLER).resolve().map(handler -> handler instanceof IMekanismGasHandler mekanismHandler ? mekanismHandler.getChemicalTank(0, null) : null).orElse(null);
+	}
 
-        StorageUtils.addStoredEnergy(stack, tooltip, true);
-        tooltip.add(MekanismLang.HOLD_FOR_MODULES.translateColored(EnumColor.GRAY, EnumColor.INDIGO, MekanismKeyHandler.detailsKey.getTranslatedKeyMessage()));
-    }
+	@Override
+	public void inventoryTick(@NotNull ItemStack stack, @NotNull Level level, @NotNull Entity entity, int slotId, boolean isSelected) {
+		super.inventoryTick(stack, level, entity, slotId, isSelected);
+		if (!level.isClientSide() && entity instanceof Player player) {
+			for (Module<?> module : getModules(stack)) {
+				module.tick(player);
+			}
+		}
+	}
 
-    @NotNull
-    @Override
-    public Multimap<Attribute, AttributeModifier> getAttributeModifiers(@NotNull EquipmentSlot slot, @NotNull ItemStack stack) {
-        if (slot == EquipmentSlot.MAINHAND) {
-            long totalDamage = MekaWeaponsUtils.getTotalDamage(stack);
-            return attributeCaches.compute((int) totalDamage, (damage, previous) ->{
-                AttributeModifier currentDamage = new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", totalDamage, Operation.ADDITION);
-                // AttributeModifier currentSpeed = new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", (5 * installedModules) -9), Operation.ADDITION);
+	@Override
+	public void addModuleDetails(@NotNull ItemStack stack, @NotNull List<Component> tooltip) {
+		for (Module<?> module : getModules(stack)) {
+			ModuleData<?> data = module.getData();
+			if (module.getInstalledCount() > 1) {
+				Component amount = MekanismLang.GENERIC_FRACTION.translate(module.getInstalledCount(), data.getMaxStackSize());
+				tooltip.add(MekanismLang.GENERIC_WITH_PARENTHESIS.translateColored(EnumColor.GRAY, data, amount));
+			} else {
+				tooltip.add(TextComponentUtil.build(EnumColor.GRAY, data));
+				if (module.getCustomInstance() instanceof EnchantmentUnit) {
+					EnchantmentUnit.getInfused(stack).forEach((enchantment, level) -> tooltip.add(TextComponentUtil.build(EnumColor.DARK_GRAY, Component.literal(" ").append(enchantment.getFullname(level)))));
+				}
+			}
+		}
+	}
 
-                if (previous != null && previous.get().containsKey(Attributes.ATTACK_DAMAGE) && previous.get().get(Attributes.ATTACK_DAMAGE).equals(currentDamage)) {
-                    return previous;
-                } else {
-                    return new AttributeCache(builder -> {
-                        builder.put(Attributes.ATTACK_DAMAGE, currentDamage);
-                        // builder.put(Attributes.ATTACK_SPEED, currentSpeed);
-                    });
-                }
-            }).get();
-        }
-        return super.getAttributeModifiers(slot,stack);
-    }
+	@Override
+	public void appendHoverText(@NotNull ItemStack stack, @Nullable Level world, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+		if (MekKeyHandler.isKeyPressed(MekanismKeyHandler.detailsKey)) {
+			addModuleDetails(stack, tooltip);
+			return;
+		}
 
-    public void onUseTick(@NotNull @Nonnull Level world, @NotNull @Nonnull LivingEntity player, @NotNull @Nonnull ItemStack stack, int timeLeft) {
-        if (player.isAlive() && isModuleEnabled(stack, WeaponsModules.AUTOFIRE_UNIT) && getUseDuration(stack) - timeLeft == getUseTick(stack)) {
-            player.stopUsingItem();
-            stack.releaseUsing(world, player, 0);
-            player.startUsingItem(player.getUsedItemHand());
-        }
-    }
+		StorageUtils.addStoredEnergy(stack, tooltip, true);
+		if (isModuleInstalled(stack, WeaponsModules.CHEMICALARROW_UNIT)) {
+			StorageUtils.addStoredGas(stack, tooltip, true, false);
+		}
+		tooltip.add(MekanismLang.HOLD_FOR_MODULES.translateColored(EnumColor.GRAY, EnumColor.INDIGO, MekanismKeyHandler.detailsKey.getTranslatedKeyMessage()));
+	}
 
-    @Override
-    public @NotNull InteractionResultHolder<ItemStack> use(Level level, Player player, @NotNull InteractionHand hand) {
-        ItemStack bow = player.getItemInHand(hand);
-        if (level.isClientSide && isEnergyInsufficient(bow)) {
-            return InteractionResultHolder.fail(bow);
-        }
-        return super.use(level, player, hand);
-    }
+	@NotNull
+	@Override
+	public Multimap<Attribute, AttributeModifier> getAttributeModifiers(@NotNull EquipmentSlot slot, @NotNull ItemStack stack) {
+		if (slot == EquipmentSlot.MAINHAND) {
+			long totalDamage = getTotalDamage(stack);
+			return attributeCache.computeIfAbsent(totalDamage, damage -> {
+				ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
+				builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", damage, Operation.ADDITION));
+				return builder.build();
+			});
+		}
+		return super.getAttributeModifiers(slot, stack);
+	}
 
-    @Override
-    public void releaseUsing(@NotNull @Nonnull ItemStack bow, @NotNull @Nonnull Level world, @NotNull @Nonnull LivingEntity entity, int timeLeft) {
-        if (entity instanceof Player player) {
-            IEnergyContainer energyContainer = StorageUtils.getEnergyContainer(bow, 0);
-            if (!player.isCreative() && isEnergyInsufficient(bow)) {
-                return;
-            }
+	@Override
+	public void onUseTick(@NotNull Level world, @NotNull LivingEntity player, @NotNull ItemStack stack, int timeLeft) {
+		// ">=" instead of "==" because anything shortening the use duration can make the elapsed time skip over the draw time
+		if (player.isAlive() && isModuleEnabled(stack, WeaponsModules.AUTOFIRE_UNIT) && getUseDuration(stack) - timeLeft >= getUseTick(stack)) {
+			player.stopUsingItem();
+			stack.releaseUsing(world, player, 0);
+			player.startUsingItem(player.getUsedItemHand());
+		}
+	}
 
-            ItemStack potentialAmmo = player.getProjectile(bow);
-            boolean hasAmmo = !potentialAmmo.isEmpty() || isModuleEnabled(bow, WeaponsModules.ARROWENERGY_UNIT);
-            boolean arrowGenerated = potentialAmmo.isEmpty();
+	@NotNull
+	@Override
+	public InteractionResultHolder<ItemStack> use(@NotNull Level world, @NotNull Player player, @NotNull InteractionHand hand) {
+		ItemStack bow = player.getItemInHand(hand);
+		if (world.isClientSide && !player.isCreative() && isEnergyInsufficient(bow)) {
+			player.displayClientMessage(WeaponsLang.OUT_OF_ENERGY.translateColored(EnumColor.RED), true);
+			return InteractionResultHolder.fail(bow);
+		}
 
-            int charge = ForgeEventFactory.onArrowLoose(bow, world, player, getUseDuration(bow) - timeLeft, hasAmmo);
-            if (charge < 0 || !hasAmmo) {
-                return;
-            }
+		boolean hasAmmo = !player.getProjectile(bow).isEmpty() || isModuleEnabled(bow, WeaponsModules.ARROWENERGY_UNIT);
+		InteractionResultHolder<ItemStack> ret = ForgeEventFactory.onArrowNock(bow, world, player, hand, hasAmmo);
+		if (ret != null) {
+			return ret;
+		} else if (!player.getAbilities().instabuild && !hasAmmo) {
+			return InteractionResultHolder.fail(bow);
+		} else {
+			player.startUsingItem(hand);
+			return InteractionResultHolder.consume(bow);
+		}
+	}
 
-            float velocity = getPowerForTime(charge);
-            if (velocity < 0.1) {
-                return;
-            }
+	@Override
+	public void releaseUsing(@NotNull ItemStack bow, @NotNull Level world, @NotNull LivingEntity entity, int timeLeft) {
+		if (!(entity instanceof Player player) || (!player.isCreative() && isEnergyInsufficient(bow))) {
+			return;
+		}
 
-            if (potentialAmmo.isEmpty()) {
-                potentialAmmo = new ItemStack(Items.ARROW);
-            }
+		ItemStack ammoStack = findAmmo(bow, player);
+		if (ammoStack.isEmpty()) {
+			return;
+		}
 
-            if (!world.isClientSide) {
-                ArrowItem arrowitem = (ArrowItem) (potentialAmmo.getItem() instanceof ArrowItem ? potentialAmmo.getItem() : Items.ARROW);
-                AbstractArrow arrowEntity = customArrow(arrowitem.createArrow(world, potentialAmmo, player));
-                int unitMultiplier = 0;
-                arrowEntity.shootFromRotation(player, player.getXRot(), player.getYRot(), 0, (3 + unitMultiplier) * velocity, 0);
+		int charge = ForgeEventFactory.onArrowLoose(bow, world, player, getUseDuration(bow) - timeLeft, true);
+		if (charge < 0) {
+			return;
+		}
 
-                long totalDamage = MekaWeaponsUtils.getTotalDamage(bow);
-                arrowEntity.setBaseDamage(totalDamage);
-                if (isModuleEnabled(bow, WeaponsModules.ARROWENERGY_UNIT) && (potentialAmmo.getItem() == Items.SPECTRAL_ARROW || potentialAmmo.getItem() == Items.TIPPED_ARROW)) {
-                    arrowEntity.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
-                }
-                if (isModuleEnabled(bow, WeaponsModules.ARROWENERGY_UNIT) && arrowGenerated) {
-                    arrowEntity.pickup = AbstractArrow.Pickup.DISALLOWED;
-                }
+		// the Draw Speed Unit shortens the draw time, so the charge has to be scaled back to the vanilla draw time to keep full power shots
+		float power = getPowerForTime(Math.round(charge * VANILLA_DRAW_TICKS / getUseTick(bow)));
+		if (power < 0.1) {
+			return;
+		}
 
-                world.addFreshEntity(arrowEntity);
-            }
+		boolean consumesAmmo = consumesAmmo(bow, ammoStack, player);
+		if (!world.isClientSide) {
+			shootArrow(world, player, bow, ammoStack, power, consumesAmmo);
+		}
 
-            world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1, 1.0F / (world.random.nextFloat() * 0.4F + 1.2F) + velocity * 0.5F);
-            if (!isModuleEnabled(bow, WeaponsModules.ARROWENERGY_UNIT)) {
-                potentialAmmo.shrink(1);
-                if (potentialAmmo.isEmpty()) {
-                    player.getInventory().removeItem(potentialAmmo);
-                }
-            }
-            player.awardStat(Stats.ITEM_USED.get(this));
-            if (!player.isCreative() && energyContainer != null) {
-                energyContainer.extract(FloatingLong.create(MekaWeaponsUtils.getEnergyNeeded(bow)), Action.EXECUTE, AutomationType.MANUAL);
-            }
-        }
-    }
+		world.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARROW_SHOOT, SoundSource.PLAYERS, 1.0F, 1.0F / (world.getRandom().nextFloat() * 0.4F + 1.2F) + power * 0.5F);
+		if (consumesAmmo) {
+			ammoStack.shrink(1);
+			if (ammoStack.isEmpty()) {
+				player.getInventory().removeItem(ammoStack);
+			}
+		}
+		player.awardStat(Stats.ITEM_USED.get(this));
+	}
 
-    @Override
-    @NotNull
-    public AbstractArrow customArrow(AbstractArrow arrow) {
-        ItemStack weapon = arrow.getOwner() instanceof Player player ? player.getMainHandItem() : ItemStack.EMPTY;
-        return new MekaArrowEntity(arrow, new ItemStack(Items.ARROW), weapon);
-    }
+	private ItemStack findAmmo(ItemStack bow, Player player) {
+		ItemStack inventoryAmmo = player.getProjectile(bow);
+		if (isModuleEnabled(bow, WeaponsModules.ARROWENERGY_UNIT)) {
+			// A copy is drawn from, so the arrows in the inventory are kept while the arrow type is still respected.
+			return inventoryAmmo.isEmpty() ? new ItemStack(Items.ARROW) : inventoryAmmo.copy();
+		}
+		return inventoryAmmo.isEmpty() && player.getAbilities().instabuild ? new ItemStack(Items.ARROW) : inventoryAmmo;
+	}
 
-    public boolean shouldCauseReequipAnimation(@NotNull ItemStack oldStack, @NotNull ItemStack newStack, boolean slotChanged) {
-        return slotChanged || oldStack.getItem() != newStack.getItem();
-    }
+	private boolean consumesAmmo(ItemStack bow, ItemStack ammoStack, Player player) {
+		if (player.getAbilities().instabuild || isModuleEnabled(bow, WeaponsModules.ARROWENERGY_UNIT)) {
+			return false;
+		}
+		return !(ammoStack.getItem() instanceof ArrowItem arrowItem && arrowItem.isInfinite(ammoStack, bow, player));
+	}
 
-    public boolean isBarVisible(@NotNull @Nonnull ItemStack stack) {
-        return true;
-    }
+	private void shootArrow(Level world, Player player, ItemStack bow, ItemStack ammoStack, float power, boolean consumesAmmo) {
+		IEnergyContainer energyContainer = StorageUtils.getEnergyContainer(bow, 0);
+		if (!player.isCreative() && energyContainer != null) {
+			energyContainer.extract(FloatingLong.create(getEnergyNeeded(bow)), Action.EXECUTE, AutomationType.MANUAL);
+		}
 
-    public int getBarWidth(@NotNull @Nonnull ItemStack stack) {
-        return StorageUtils.getEnergyBarWidth(stack);
-    }
+		ArrowItem arrowItem = ammoStack.getItem() instanceof ArrowItem item ? item : (ArrowItem) Items.ARROW;
+		AbstractArrow vanillaArrow = arrowItem.createArrow(world, ammoStack, player);
+		MekaArrowEntity arrow = new MekaArrowEntity(world, vanillaArrow, ammoStack, bow, MathUtils.clampToInt(getFullDamage(bow)));
+		arrow.setChemicalEffect(consumeChemical(bow));
+		arrow.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, power * FULL_POWER_VELOCITY, 1.0F);
+		if (power == 1.0F) {
+			arrow.setCritArrow(true);
+		}
 
-    public int getBarColor(@NotNull @Nonnull ItemStack stack) {
-        return getBarCustomColor(stack);
-    }
+		int punchLevel = bow.getEnchantmentLevel(Enchantments.PUNCH_ARROWS);
+		if (punchLevel > 0) {
+			arrow.setKnockback(punchLevel);
+		}
+		if (bow.getEnchantmentLevel(Enchantments.FLAMING_ARROWS) > 0) {
+			arrow.setSecondsOnFire(100);
+		}
+		if (!consumesAmmo) {
+			arrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
+		}
 
-    @Override
-    public ICapabilityProvider initCapabilities(ItemStack stack, CompoundTag nbt) {
-        IModule<ModuleEnergyUnit> module = getModule(stack, MekanismModules.ENERGY_UNIT);
-        @NotNull
-        FloatingLongSupplier maxEnergy = () -> (module == null ? MekaWeapons.general.mekaBowBaseEnergyCapacity.get() : module.getCustomInstance().getEnergyCapacity(module));
-        return new ItemCapabilityWrapper(stack, RateLimitEnergyHandler.create(MekaWeapons.general.mekaBowBaseChargeRate, maxEnergy, BasicEnergyContainer.manualOnly, BasicEnergyContainer.alwaysTrue));
-    }
+		world.addFreshEntity(arrow);
+	}
 
-    public boolean shouldCauseBlockBreakReset(@NotNull ItemStack oldStack, @NotNull ItemStack newStack) {
-        return oldStack.getItem() != newStack.getItem();
-    }
+	@Nullable
+	private ChemicalArrowEffect consumeChemical(ItemStack bow) {
+		if (!isModuleEnabled(bow, WeaponsModules.CHEMICALARROW_UNIT)) {
+			return null;
+		}
 
-    public float getUseTick(@NotNull ItemStack stack) {
-        float useTick = 20;
-        IModule<DrawSpeedUnit> drawSpeedUnit = getEnabledModule(stack, WeaponsModules.DRAWSPEED_UNIT);
-        if (drawSpeedUnit != null) {
-            useTick -= 5 * drawSpeedUnit.getCustomInstance().getDrawSpeed();
-        }
-        return useTick;
-    }
+		IGasTank tank = getGasTank(bow);
+		if (tank == null || tank.isEmpty()) {
+			return null;
+		}
 
-    public boolean isEnchantable(@NotNull @Nonnull ItemStack stack) {
-        return MekaWeapons.general.mekaBowEnchantments.get();
-    }
+		ChemicalArrowEffect effect = ChemicalArrowEffect.byStack(tank.getStack());
+		if (effect == null) {
+			return null;
+		}
 
-    public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
-        return isEnchantable(stack);
-    }
+		long usage = MekaWeapons.general.chemicalArrowsUsage.get();
+		if (tank.extract(usage, Action.SIMULATE, AutomationType.MANUAL).getAmount() < usage) {
+			return null;
+		}
 
-    public boolean isFoil(@NotNull ItemStack stack) {
-        return false;
-    }
+		tank.extract(usage, Action.EXECUTE, AutomationType.MANUAL);
+		return effect;
+	}
 
-    @Override
-    public boolean supportsSlotType(ItemStack stack, @NotNull EquipmentSlot slotType) {
-        return IGenericRadialModeItem.super.supportsSlotType(stack, slotType) && getModules(stack).stream().anyMatch(Module::handlesAnyModeChange);
-    }
+	@Override
+	public void addHUDStrings(List<Component> list, Player player, ItemStack stack, EquipmentSlot slotType) {
+		IModuleContainerItem.super.addHUDStrings(list, player, stack, slotType);
+		IGasTank tank = getGasTank(stack);
+		if (tank != null && isModuleEnabled(stack, WeaponsModules.CHEMICALARROW_UNIT)) {
+			if (tank.isEmpty()) {
+				list.add(WeaponsLang.CHEMICAL_ARROWS_EMPTY.translateColored(EnumColor.DARK_GRAY, EnumColor.RED, MekanismLang.NONE.translate()));
+			} else {
+				list.add(WeaponsLang.CHEMICAL_ARROWS.translateColored(EnumColor.DARK_GRAY, EnumColor.INDIGO, tank.getStack().getTextComponent(), EnumColor.AQUA, tank.getStored()));
+			}
+		}
+	}
 
-    @Override
-    public void changeMode(@NotNull Player player, @NotNull ItemStack stack, int shift, DisplayChange displayChange) {
-        for (Module<?> module : getModules(stack)) {
-            if (module.handlesModeChange()) {
-                module.changeMode(player, stack, shift, displayChange);
-                return;
-            }
-        }
-    }
+	@Override
+	public int getEnchantmentLevel(@NotNull ItemStack stack, @NotNull Enchantment enchantment) {
+		if (stack.isEmpty()) {
+			return 0;
+		}
+		return MekaWeaponsUtils.getEnchantmentLevel(stack, enchantment, super.getEnchantmentLevel(stack, enchantment));
+	}
 
-    @Nullable
-    @Override
-    public RadialData<?> getRadialData(ItemStack stack) {
-        List<NestedRadialMode> nestedModes = new ArrayList<>();
-        Consumer<NestedRadialMode> adder = nestedModes::add;
-        for (Module<?> module : getModules(stack)) {
-            if (module.handlesRadialModeChange()) {
-                module.addRadialModes(stack, adder);
-            }
-        }
-        if (nestedModes.isEmpty()) {
-            // No modes available, return that we don't actually currently support radials
-            return null;
-        } else if (nestedModes.size() == 1) {
-            // If we only have one mode available, just return it rather than having to
-            // select the singular mode
-            return nestedModes.get(0).nestedData();
-        }
-        return new NestingRadialData(RADIAL_ID, nestedModes);
-    }
+	@Override
+	public Map<Enchantment, Integer> getAllEnchantments(@NotNull ItemStack stack) {
+		return MekaWeaponsUtils.getAllEnchantments(stack, super.getAllEnchantments(stack));
+	}
 
-    @Nullable
-    @Override
-    public <M extends IRadialMode> M getMode(ItemStack stack, RadialData<M> radialData) {
-        for (Module<?> module : getModules(stack)) {
-            if (module.handlesRadialModeChange()) {
-                M mode = module.getMode(stack, radialData);
-                if (mode != null) {
-                    return mode;
-                }
-            }
-        }
-        return null;
-    }
+	@Override
+	public boolean shouldCauseReequipAnimation(@NotNull ItemStack oldStack, @NotNull ItemStack newStack, boolean slotChanged) {
+		return slotChanged || oldStack.getItem() != newStack.getItem();
+	}
 
-    @Override
-    public <M extends IRadialMode> void setMode(ItemStack stack, Player player, RadialData<M> radialData, M mode) {
-        for (Module<?> module : getModules(stack)) {
-            if (module.handlesRadialModeChange() && module.setMode(player, stack, radialData, mode)) {
-                return;
-            }
-        }
-    }
+	@Override
+	public boolean isBarVisible(@NotNull ItemStack stack) {
+		return isEnergyBarVisible(stack);
+	}
 
-    @Nullable
-    @Override
-    public Component getScrollTextComponent(@NotNull ItemStack stack) {
-        return getModules(stack).stream().filter(Module::handlesModeChange).findFirst().map(module -> module.getModeScrollComponent(stack)).orElse(null);
-    }
+	@Override
+	public int getBarWidth(@NotNull ItemStack stack) {
+		return StorageUtils.getEnergyBarWidth(stack);
+	}
+
+	@Override
+	public int getBarColor(@NotNull ItemStack stack) {
+		return getBarCustomColor(stack);
+	}
+
+	@Override
+	public ICapabilityProvider initCapabilities(ItemStack stack, CompoundTag nbt) {
+		if (!MekaWeapons.general.isLoaded()) {
+			return super.initCapabilities(stack, nbt);
+		}
+		return new ItemCapabilityWrapper(stack, RateLimitEnergyHandler.create(() -> getChargeRate(stack), () -> getMaxEnergy(stack), BasicEnergyContainer.manualOnly, BasicEnergyContainer.alwaysTrue),
+				RateLimitMultiTankGasHandler.create(chemicalTankSpecs));
+	}
+
+	private FloatingLong getMaxEnergy(ItemStack stack) {
+		IModule<ModuleEnergyUnit> module = getModule(stack, MekanismModules.ENERGY_UNIT);
+		return module == null ? MekaWeapons.general.mekaBowBaseEnergyCapacity.get() : module.getCustomInstance().getEnergyCapacity(module);
+	}
+
+	private FloatingLong getChargeRate(ItemStack stack) {
+		IModule<ModuleEnergyUnit> module = getModule(stack, MekanismModules.ENERGY_UNIT);
+		return module == null ? MekaWeapons.general.mekaBowBaseChargeRate.get() : module.getCustomInstance().getChargeRate(module);
+	}
+
+	@Override
+	public boolean shouldCauseBlockBreakReset(@NotNull ItemStack oldStack, @NotNull ItemStack newStack) {
+		return oldStack.getItem() != newStack.getItem();
+	}
+
+	public float getUseTick(@NotNull ItemStack stack) {
+		float useTick = VANILLA_DRAW_TICKS;
+		IModule<DrawSpeedUnit> drawSpeedUnit = getEnabledModule(stack, WeaponsModules.DRAWSPEED_UNIT);
+		if (drawSpeedUnit != null) {
+			useTick -= 5.0F * drawSpeedUnit.getCustomInstance().getDrawSpeed();
+		}
+		return Math.max(1.0F, useTick);
+	}
+
+	@Override
+	public boolean isEnchantable(@NotNull ItemStack stack) {
+		return MekaWeapons.general.mekaBowEnchantments.get();
+	}
+
+	@Override
+	public boolean isBookEnchantable(@NotNull ItemStack stack, @NotNull ItemStack book) {
+		return MekaWeapons.general.mekaBowEnchantments.get();
+	}
+
+	@Override
+	public boolean isFoil(@NotNull ItemStack stack) {
+		return false;
+	}
+
+	@Override
+	public boolean supportsSlotType(ItemStack stack, @NotNull EquipmentSlot slotType) {
+		return IGenericRadialModeItem.super.supportsSlotType(stack, slotType) && getModules(stack).stream().anyMatch(Module::handlesAnyModeChange);
+	}
+
+	@Override
+	public void changeMode(@NotNull Player player, @NotNull ItemStack stack, int shift, DisplayChange displayChange) {
+		for (Module<?> module : getModules(stack)) {
+			if (module.handlesModeChange()) {
+				module.changeMode(player, stack, shift, displayChange);
+				return;
+			}
+		}
+	}
+
+	@Nullable
+	@Override
+	public RadialData<?> getRadialData(ItemStack stack) {
+		List<NestedRadialMode> nestedModes = new ArrayList<>();
+		Consumer<NestedRadialMode> adder = nestedModes::add;
+		for (Module<?> module : getModules(stack)) {
+			if (module.handlesRadialModeChange()) {
+				module.addRadialModes(stack, adder);
+			}
+		}
+		if (nestedModes.isEmpty()) {
+			return null;
+		} else if (nestedModes.size() == 1) {
+			return nestedModes.get(0).nestedData();
+		}
+		return new NestingRadialData(RADIAL_ID, nestedModes);
+	}
+
+	@Nullable
+	@Override
+	public <M extends IRadialMode> M getMode(ItemStack stack, RadialData<M> radialData) {
+		for (Module<?> module : getModules(stack)) {
+			if (module.handlesRadialModeChange()) {
+				M mode = module.getMode(stack, radialData);
+				if (mode != null) {
+					return mode;
+				}
+			}
+		}
+		return null;
+	}
+
+	@Override
+	public <M extends IRadialMode> void setMode(ItemStack stack, Player player, RadialData<M> radialData, M mode) {
+		for (Module<?> module : getModules(stack)) {
+			if (module.handlesRadialModeChange() && module.setMode(player, stack, radialData, mode)) {
+				return;
+			}
+		}
+	}
+
+	@Nullable
+	@Override
+	public Component getScrollTextComponent(@NotNull ItemStack stack) {
+		return getModules(stack).stream().filter(Module::handlesModeChange).findFirst().map(module -> module.getModeScrollComponent(stack)).orElse(null);
+	}
+
+	public List<ChemicalTankSpec<Gas>> getChemicalTankSpecs() {
+		return chemicalTankSpecs;
+	}
 }
