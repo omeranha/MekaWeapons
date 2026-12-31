@@ -65,6 +65,7 @@ repositories {
     maven { url = "https://maven.terraformersmc.com/" }
     maven { url = "https://www.cursemaven.com" }
     maven { url = "https://maven.theillusivec4.top/" }
+    maven { url = "https://maven.blamejared.com" }
 }
 
 dependencies {
@@ -73,7 +74,9 @@ dependencies {
     compileOnly fg.deobf("mekanism:Mekanism:${minecraft_version}-${mekanism_version}:api")
     compileOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.3.5+1.20.1:api")
 
-    runtimeOnly fg.deobf("mezz.jei:jei-1.20.1-forge:15.2.0.27")
+    compileOnly fg.deobf("mezz.jei:jei-1.20.1-common-api:15.20.0.135")
+    compileOnly fg.deobf("mezz.jei:jei-1.20.1-forge-api:15.20.0.135")
+    runtimeOnly fg.deobf("mezz.jei:jei-1.20.1-forge:15.20.0.135")
     runtimeOnly fg.deobf("top.theillusivec4.curios:curios-forge:5.3.5+1.20.1")
     runtimeOnly fg.deobf("curse.maven:mmmmmmmmmmmm-225738:5737040")
     runtimeOnly fg.deobf("curse.maven:selene-499980:6058583")
