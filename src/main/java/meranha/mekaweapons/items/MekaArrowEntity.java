@@ -115,6 +115,11 @@ public class MekaArrowEntity extends AbstractArrow {
 	}
 
 	@Override
+	protected boolean canHitEntity(@NotNull Entity entity) {
+		return super.canHitEntity(entity) && (piercingIgnoreEntityIds == null || !piercingIgnoreEntityIds.contains(entity.getId()));
+	}
+
+	@Override
 	public void onHitEntity(@NotNull EntityHitResult result) {
 		Entity entity = result.getEntity();
 		double baseDamage = this.getBaseDamage() * launchPower;

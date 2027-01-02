@@ -86,6 +86,8 @@ public class ItemMekaBow extends BowItem implements IModuleContainerItem, IGener
 	private static final ResourceLocation RADIAL_ID = MekaWeapons.rl("meka_bow");
 	private static final float VANILLA_DRAW_TICKS = 20.0F;
 	private static final float FULL_POWER_VELOCITY = 3.0F;
+	private static final float[] SINGLE_SHOT_YAW_OFFSETS = {0.0F};
+	private static final float[] MULTISHOT_YAW_OFFSETS = {0.0F, 10.0F, -10.0F};
 
 	private final Map<Long, Multimap<Attribute, AttributeModifier>> attributeCache = new ConcurrentHashMap<>();
 	private final List<ChemicalTankSpec<Gas>> chemicalTankSpecs = new ArrayList<>();
@@ -250,26 +252,35 @@ public class ItemMekaBow extends BowItem implements IModuleContainerItem, IGener
 		}
 
 		ArrowItem arrowItem = ammoStack.getItem() instanceof ArrowItem item ? item : (ArrowItem) Items.ARROW;
-		AbstractArrow vanillaArrow = arrowItem.createArrow(world, ammoStack, player);
-		MekaArrowEntity arrow = new MekaArrowEntity(world, vanillaArrow, ammoStack, bow, MathUtils.clampToInt(getFullDamage(bow)));
-		arrow.setChemicalEffect(consumeChemical(bow));
-		arrow.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, power * FULL_POWER_VELOCITY, 1.0F);
-		if (power == 1.0F) {
-			arrow.setCritArrow(true);
-		}
-
 		int punchLevel = bow.getEnchantmentLevel(Enchantments.PUNCH_ARROWS);
-		if (punchLevel > 0) {
-			arrow.setKnockback(punchLevel);
-		}
-		if (bow.getEnchantmentLevel(Enchantments.FLAMING_ARROWS) > 0) {
-			arrow.setSecondsOnFire(100);
-		}
-		if (!consumesAmmo) {
-			arrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
-		}
+		int pierceLevel = bow.getEnchantmentLevel(Enchantments.PIERCING);
+		boolean flaming = bow.getEnchantmentLevel(Enchantments.FLAMING_ARROWS) > 0;
+		boolean multishot = bow.getEnchantmentLevel(Enchantments.MULTISHOT) > 0;
+		float[] yawOffsets = multishot ? MULTISHOT_YAW_OFFSETS : SINGLE_SHOT_YAW_OFFSETS;
+		for (int i = 0; i < yawOffsets.length; i++) {
+			AbstractArrow vanillaArrow = arrowItem.createArrow(world, ammoStack, player);
+			MekaArrowEntity arrow = new MekaArrowEntity(world, vanillaArrow, ammoStack, bow, MathUtils.clampToInt(getFullDamage(bow)));
+			arrow.setChemicalEffect(consumeChemical(bow));
+			arrow.shootFromRotation(player, player.getXRot(), player.getYRot() + yawOffsets[i], 0.0F, power * FULL_POWER_VELOCITY, 1.0F);
+			if (power == 1.0F) {
+				arrow.setCritArrow(true);
+			}
 
-		world.addFreshEntity(arrow);
+			if (punchLevel > 0) {
+				arrow.setKnockback(punchLevel);
+			}
+			if (pierceLevel > 0) {
+				arrow.setPierceLevel((byte) pierceLevel);
+			}
+			if (flaming) {
+				arrow.setSecondsOnFire(100);
+			}
+			if (!consumesAmmo || i > 0) {
+				arrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
+			}
+
+			world.addFreshEntity(arrow);
+		}
 	}
 
 	@Nullable
